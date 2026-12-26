@@ -133,7 +133,7 @@ exports.reportSubmit = async (req, res) => {
         });
 
         flash(req, 'success', 'Your report was submitted. Thank you for helping!');
-        res.redirect('/my-reports');
+        res.redirect(303, '/my-reports');
     } catch (error) {
         console.error('Report item error:', error);
         removeFile(savedImage);

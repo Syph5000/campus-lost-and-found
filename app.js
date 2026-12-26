@@ -29,7 +29,7 @@ const adminRoutes = require('./routes/admin');
 const userModel = require('./models/userModel');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 
 // Set EJS as the view engine
 app.set('view engine', 'ejs');
@@ -206,7 +206,4 @@ app.use((err, req, res, next) => {
     res.status(status).type('text/plain').send(message);
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+module.exports = app;

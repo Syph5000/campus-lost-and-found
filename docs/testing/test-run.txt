@@ -1,0 +1,63 @@
+Run 1 | 2026-12-26T09:54:40.956Z | npm test -- --reporter=verbose
+> campus-lost-and-found@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <project>
+
+stdout | tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+MySQL database connected successfully!
+
+ ✓ tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7 143ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-04 valid report redirects with 303 and saves once 107ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 invalid report retains Pe and saves nothing 102ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 guest is redirected to login 4ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7 93ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-17 a student cannot open the admin dashboard 91ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 2 4ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 3 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 150 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 151 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-09 requires a nonblank title 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-18 preserves an apostrophe and trims outer spaces 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a short description 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a two-character location 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 requires a report date 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects short ownership proof 0ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  17:54:39
+   Duration  1.87s (tests 48%, import 48%, worker 3%, transform 2%)
+
+Run 2 | 2026-12-26T09:54:43.900Z | npm test -- --reporter=verbose
+> campus-lost-and-found@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <project>
+
+stdout | tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+MySQL database connected successfully!
+
+ ✓ tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7 141ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-04 valid report redirects with 303 and saves once 110ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 invalid report retains Pe and saves nothing 101ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 guest is redirected to login 4ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7 89ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-17 a student cannot open the admin dashboard 93ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 2 4ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 3 1ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 150 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 151 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-09 requires a nonblank title 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-18 preserves an apostrophe and trims outer spaces 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a short description 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a two-character location 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 requires a report date 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects short ownership proof 0ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  17:54:41
+   Duration  1.90s (import 49%, tests 48%, worker 3%, transform 1%)
