@@ -4,11 +4,29 @@
 
 ## Walkthrough of this project
 
-Planned duration is 15 minutes. Follow report creation and editing from routes/items.js through controllers/itemController.js to models/itemModel.js. Record the actual participants, date and questions after the walkthrough.
+Use the [15-minute walkthrough guide](walkthrough.md) for routes/items.js, controllers/itemController.js and models/itemModel.js at commit 061fbb6.
+
+| Session record | Actual details |
+| --- | --- |
+| Date and duration | Pending |
+| Presenter and attendees | Pending |
+| Questions and observations | Pending |
+| Follow-up items | Pending |
 
 ## Counterpart inspection
 
-Planned duration is 35 minutes. Record repository URL, commit, modules, date, actual duration, author from the counterpart group, reader, inspector, recorder and moderator. The reader paraphrases each route and model. The inspector checks every line. Record findings without proposing fixes during the session.
+| Session record | Actual details |
+| --- | --- |
+| Repository URL and commit hash | Pending |
+| Modules and files reviewed | Pending |
+| Date and actual duration | Pending |
+| Author from counterpart group | Pending |
+| Reader | Pending |
+| Inspector | Pending |
+| Recorder | Pending |
+| Moderator | Pending |
+
+Planned duration is 35 minutes. The inspector can also moderate in a three-member team. The reader paraphrases each route and model. The inspector checks every line. Record findings without proposing fixes during the session.
 
 | Item | Check | Evidence or finding |
 | --- | --- | --- |
@@ -23,7 +41,26 @@ Planned duration is 35 minutes. Record repository URL, commit, modules, date, ac
 | 9 | AI-assisted sections identified and tested | Pending |
 | 10 | Requirements mapped to code and tests | Pending |
 
+## Findings in the counterpart project
+
+Add one row per observation. Link to the reviewed commit and exact lines. Redact private data from evidence. Keep solutions outside this report.
+
 | Finding ID | File and line | Checklist item | Severity | Description | Evidence |
 | --- | --- | --- | --- | --- | --- |
 
-After inspection, total Critical, Major, Minor and Trivial findings and record the recommendation (Accept, Accept after fixes, or Re-inspect). Exchange reports. For each finding received, open an issue using its ID in the title and the inspection label. Record the issue links here.
+**Counts** — Critical, Major, Minor and Trivial totals are pending inspection.
+**Recommendation** — Pending. Select Accept, Accept after fixes or Re-inspect after the session.
+
+## Report exchange
+
+| Record | Status |
+| --- | --- |
+| Report sent to counterpart and date | Pending |
+| Report received and date | Pending |
+
+## Findings received about our project
+
+Open one GitHub issue per received finding. Start each title with the supplied finding ID and apply the `inspection` label. Keep the receiving group's IDs separate from Lab 1.1 defect numbers.
+
+| Received finding ID | Affected file and line | Severity | Issue URL |
+| --- | --- | --- | --- |
