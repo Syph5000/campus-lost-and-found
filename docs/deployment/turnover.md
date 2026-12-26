@@ -1,0 +1,10 @@
+# TURNOVER NOTE - Campus Lost and Found        Written <date>
+
+Written for the next group (or a teacher) who inherits the system and finds the site down. Read it top to bottom.
+
+1. **Accounts.** Hosting `<service, who owns it>`; managed database `<service, who owns it>`; GitHub repository `<owner>`; domain `<none / provider>`. To transfer each: add the next owner as an admin/collaborator first, confirm they can sign in, then remove the old owner. (Write the exact buttons for your host.)
+2. **Secrets.** They live only in the host's environment settings: `SESSION_SECRET`, `DB_PASSWORD` (and the other DB_* values). To rotate `SESSION_SECRET`: generate a new one with `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`, paste it into the host settings, redeploy; everyone is logged out once. To rotate the database password: change it in the database service, then update `DB_PASSWORD` on the host and redeploy. Never put either in the repository, a chat or a screenshot.
+3. **When it fails, check in this order:** (a) the host's status page; (b) the app logs (open them first); (c) `https://<site>/health` - 200 means the app is up, anything else means the app crashed or is asleep; (d) the database connection - messages such as `ECONNREFUSED`, `ER_ACCESS_DENIED_ERROR` or `Database connection failed` mean wrong `DB_HOST`, port, user or password, or TLS needed (`DB_SSL=true`). If every page logs users out, `NODE_ENV=production` is missing.
+4. **Backups.** `mysqldump -h <host> -P <port> -u <user> -p --single-transaction <dbname> > backup-<date>.sql`. Stored: `<where>`. Last restore tested: `<date or "never">`. Uploaded photos are not in the dump; they are in `public/uploads/` on the server.
+5. **Known issues.** See the Known issues section of README.md.
+6. **Next steps.** (1) `<for example: move photos to storage that survives redeploys>` (2) `<for example: fix the deferred defects in README Known issues>` (3) `<for example: add email notification when a claim is approved>`

@@ -1,32 +1,103 @@
 # Campus Lost and Found
 
-## Setup
-1. `npm install`
-2. Create the database: `mysql -u root -p < db/schema.sql`
-3. `cp .env.example .env` and fill it in (SESSION_SECRET is required; the app refuses to start without it).
-4. Create an administrator:
-   `ADMIN_PASSWORD='your-password' node scripts/create-admin.js "Admin Name" admin@example.com ADMIN-001`
-5. `npm run dev` then open http://localhost:3000
+A web system where CSPC students report lost and found belongings, browse and search reports, and submit claim tickets; administrators verify claims and manage reports and users.
 
-Students register themselves at `/register`. Admins can manage any report or claim and use the dashboard at `/admin`.
+**Repository:** https://github.com/Syph5000/campus-lost-and-found
+**Live URL:** `<https://your-app.example>` (HTTPS, managed MySQL database) - demo credentials are in the brief handed to the panel, never in this file.
 
-## Project layout
-- `routes/` maps URLs to controller functions and applies middleware (login, roles, uploads).
-- `controllers/` validates input and decides what to render or redirect to.
-- `models/` is the only place that contains SQL.
-- `views/` EJS templates (`views/admin/` for the admin area).
-- `middleware/` auth/roles, CSRF, uploads.
+## Who uses it
 
-## Features
-- Report lost/found items with an optional photo; **owners and admins can edit open reports** (type is locked; photo can be replaced or removed).
-- Claims with approve/reject by the reporter or an admin.
-- **Admin area** (`/admin`): overview stats, all reports with filters, user list with promote/demote. An admin cannot change their own role.
-- Roles are re-read from the database on every request, so promoting or demoting someone takes effect immediately.
+| Role | What they do |
+| --- | --- |
+| Visitor (not signed in) | Browses and searches reports |
+| Student | Registers, reports lost or found items with an optional photo, edits their own open reports, submits claim tickets, sees contact details after a claim is approved |
+| Administrator | Everything a student does, plus the `/admin` area: dashboard, all reports, claim review (approve or reject), user list with promote/demote, deleting confirmed reports |
 
-## Deployment notes
-- Set `NODE_ENV=production`. Sessions are then stored in MySQL (table auto-created) and cookies are `Secure`, so serve over HTTPS.
-- Every POST form includes a CSRF token (`middleware/csrf.js`). New multipart routes must call `verifyCsrf` after their multer middleware.
-- Admin-only routes should use `requireRole('admin')` from `middleware/auth.js`.
+## Technology
 
-## Security and validation
-See `TESTING.md` for how requirements 6 (authentication and access control) and 7 (input validation) are met and how to demonstrate each one.
+Node.js 20+ - Express 5 - EJS views - MySQL (mysql2) - express-session with a MySQL session store in production - bcryptjs - multer (photo uploads).
+
+## Set up from a clean clone
+
+1. Install Node.js 20 or later and MySQL 8 (or MariaDB 10.6+), and make sure MySQL is running.
+2. `git clone <repository url>` then `cd campus-lost-and-found`
+3. `npm install`
+4. Create the database and tables (this also creates the database `campus_lost_found`): `mysql -u root -p < db/schema.sql`
+5. Copy the example settings: `cp .env.example .env` (Windows: `copy .env.example .env`)
+6. Open `.env`. Set `DB_USER` and `DB_PASSWORD` to your MySQL account. Generate a secret and paste it after `SESSION_SECRET=`:
+   `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
+7. Create the first administrator: `ADMIN_PASSWORD='Choose-a-password1' node scripts/create-admin.js "Admin Name" admin@example.com ADMIN-001` (Windows PowerShell: `$env:ADMIN_PASSWORD='Choose-a-password1'; node scripts/create-admin.js "Admin Name" admin@example.com ADMIN-001`)
+8. `npm run dev` (or `npm start`) and open http://localhost:3000 . Students register at `/register`.
+
+## Environment variables
+
+| Variable | Meaning | Example |
+| --- | --- | --- |
+| `NODE_ENV` | `development`, `test` or `production`. Production turns on MySQL sessions and secure cookies | `production` |
+| `PORT` | Port to listen on. Hosts set this themselves | `3000` |
+| `DB_HOST` | MySQL host | `localhost` |
+| `DB_PORT` | MySQL port | `3306` |
+| `DB_USER` | MySQL user | `campus_app` |
+| `DB_PASSWORD` | MySQL password (secret) | *(blank in the example file)* |
+| `DB_NAME` | Database name | `campus_lost_found` |
+| `DB_SSL` | `true` when the database requires TLS | `false` |
+| `SESSION_SECRET` | Signs login cookies, at least 32 characters (secret). The app refuses to start without it | *(generated)* |
+
+## Database
+
+Three tables, documented column by column in [docs/schema.md](docs/schema.md): `users`, `items` and `claims`. `db/schema.sql` creates them and can be re-run safely (`CREATE TABLE IF NOT EXISTS`). In production the session table `sessions` is created automatically by express-mysql-session.
+
+## Routes
+
+| Method and path | Who | Purpose |
+| --- | --- | --- |
+| GET `/health` | Anyone | `{"status":"ok"}` for the host and the smoke test |
+| GET `/portal`, `/login`, `/register` | Visitor | Entry pages |
+| POST `/register`, `/login` | Visitor | Create account, sign in |
+| POST `/logout` | Signed in | End the session |
+| GET `/`, `/items`, `/items/:id` | Anyone (`/` needs sign-in, otherwise goes to `/portal`) | Home, browse and search, report details |
+| GET, POST `/report` | Signed in | Report an item (multipart, optional photo) |
+| GET `/my-reports` | Signed in | Own reports and own claims |
+| GET, POST `/items/:id/edit` | Owner or administrator | Edit an open report |
+| POST `/items/:id/returned` | Owner or administrator | Mark returned |
+| POST `/items/:id/delete` | Administrator | Delete a claimed or returned report |
+| GET, POST `/claims/new/:id` | Signed in (not the reporter) | Submit a claim ticket |
+| POST `/claims/:id/approve`, `/claims/:id/reject` | Administrator | Review a claim |
+| GET `/admin`, `/admin/items`, `/admin/users` | Administrator | Dashboard, all reports, users |
+| POST `/admin/users/:id/role` | Administrator | Promote or demote (not yourself) |
+
+## Testing
+
+Manual test cases, the defect log, the triage and the evidence are in `docs/testing/` (start at `docs/testing/review.md`). Automated tests are added in Laboratory 2; when they exist, run them with `npm test`.
+
+## Deployment
+
+- **Host:** `<approved host>` - app name `<name>`; managed MySQL `<service>`.
+- **Build command:** `npm ci` - **Start command:** `npm start`
+- **Settings on the host:** every variable in the table above, `NODE_ENV=production`, `DB_SSL=true` if required, and the generated `SESSION_SECRET` (typed only into the host's settings page).
+- **Apply a schema change:** `mysql -h <host> -P <port> -u <user> -p <dbname> < db/schema-tables-only.sql` (the host already created the database, so the file has no CREATE DATABASE line) for new tables; for changed columns write an `ALTER TABLE` file in `db/` and run it the same way. Record it in the deployment record.
+- **Read the logs:** the host's Logs page; open it before opening the site.
+- **Roll back:** redeploy the previous release from the host's deploy history (or `git revert <commit>` and push). The schema only grows, so an older release still runs.
+- **Uploaded photos:** saved in `public/uploads/` on the server's disk. Many free hosts erase that folder on every deploy; see Known issues.
+
+## Known issues
+
+Open findings from the manual test run (`docs/testing/defect-log.md`, build 7dedf11). Check each line against the log before you submit and update it if a defect is fixed.
+
+- Reporter cannot reject a claim on their own report (DEF-001, Minor, P2). Only an administrator can review claims; an administrator can do it instead. The requirements document also allows the reporter to review.
+- Reporter cannot approve a claim on their own report (DEF-002, Minor, P2). Same cause and same workaround.
+- The admin setup script `scripts/create-admin.js` contains SQL instead of calling a model (DEF-003, Minor, P3). It works; it only breaks the "SQL only in models" rule.
+- Uploaded photos are stored in `public/uploads/` on the server's disk. On a host without a persistent disk they disappear after a redeploy or restart. `<confirm for your host>`
+- The login lock-out counter is kept in memory, so it resets when the server restarts and is not shared between servers.
+
+## AI-use disclosure
+
+Taken from `docs/testing/ai-assisted-development-log.md`. The group must confirm this text before submission.
+
+- ChatGPT helped with: the Node.js, Express, EJS and MySQL folder organisation and setup; the navbar, homepage, hero, cards, statistics and CSS; the student dashboard layout; the Reports and My Reports pages; and troubleshooting dependencies, MySQL connections and CSS conflicts. The developer adapted the suggestions to the requirements.
+- Codex helped organise the manual test observations, run supporting automated checks and prepare the defect log, triage and evidence for Laboratory 1. It did not establish authorship of application code.
+- Not yet confirmed (write the real answer before submitting): who wrote the database schema, authentication, validation, uploads, search, claims and admin tools, and whether AI tools were used for them.
+
+## Licence
+
+MIT - see `LICENSE`.

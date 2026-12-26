@@ -29,7 +29,6 @@ const adminRoutes = require('./routes/admin');
 const userModel = require('./models/userModel');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
 
 // Set EJS as the view engine
 app.set('view engine', 'ejs');
@@ -170,6 +169,9 @@ app.use((req, res, next) => {
 app.use(exposeToken);
 app.use(verifyUnlessMultipart);
 
+// Health check for the host and the smoke test: no login, no database needed
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
+
 // Routes
 app.use('/', authRoutes);
 app.use('/', itemRoutes);
@@ -206,7 +208,5 @@ app.use((err, req, res, next) => {
     res.status(status).type('text/plain').send(message);
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Server running at http://localhost:${PORT}`);
-});
+// The app is exported; server.js is what starts it
+module.exports = app;
