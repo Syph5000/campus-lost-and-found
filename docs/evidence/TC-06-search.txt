@@ -1,0 +1,9 @@
+2026-12-26T04:39:52.105Z
+http://localhost:3011
+Separate S2 HTTP check
+/items?search=LabBlue HTTP 200 LabBlue Umbrella, LabBlue Cap, LabBlue Bag
+/items?search=LabBlue&status=found HTTP 200 LabBlue Umbrella, LabBlue Cap
+/items/2 HTTP 200
+LabBlue Cap present: true
+Lab East present: true
+Blue fabric cap present: true

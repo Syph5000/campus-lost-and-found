@@ -1,0 +1,11 @@
+2026-12-26T04:34:05.817Z
+http://localhost:3011
+GET /items/2 200
+LabBlue Cap present: true
+Found badge: true
+GET /items/3 200
+LabBlue Umbrella present: true
+Found badge: true
+Image HTTP 200
+Identical to blue.png: true
+Description matches: true

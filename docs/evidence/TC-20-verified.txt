@@ -1,0 +1,159 @@
+2026-12-26T05:35:27.686Z
+Automated local HTTP input trials with a single MySQL connection and temporary users, items, claims. Writes rolled back after each variant. Login limiter reset between independent attempts. Search targets accessed directly.
+A empty B one C minimum D maximum E maximum+1 F ñ G apostrophe H padded. Passwords omitted.
+20.1 full_name
+20.1 A HTTP 400 rows=0 match
+20.1 B HTTP 400 rows=0 match
+20.1 C HTTP 302 rows=1 match
+20.1 D HTTP 302 rows=1 match
+20.1 E HTTP 400 rows=0 match
+20.1 F HTTP 400 rows=0 match
+20.1 G HTTP 302 rows=1 match
+20.1 H HTTP 302 rows=1 match
+20.2 student_id
+20.2 A HTTP 400 rows=0 match
+20.2 B HTTP 400 rows=0 match
+20.2 C HTTP 302 rows=1 match
+20.2 D HTTP 302 rows=1 match
+20.2 E HTTP 400 rows=0 match
+20.2 F HTTP 400 rows=0 match
+20.2 G HTTP 400 rows=0 match
+20.2 H HTTP 302 rows=1 match
+20.3 email
+20.3 A HTTP 400 rows=0 match
+20.3 B HTTP 400 rows=0 match
+20.3 C HTTP 302 rows=1 match
+20.3 D HTTP 302 rows=1 match
+20.3 E HTTP 400 rows=0 match
+20.3 F HTTP 400 rows=0 match
+20.3 G HTTP 400 rows=0 match
+20.3 H HTTP 302 rows=1 match
+20.4 password
+20.4 A HTTP 400 rows=0 match
+20.4 B HTTP 400 rows=0 match
+20.4 C HTTP 302 rows=1 match
+20.4 D HTTP 302 rows=1 match
+20.4 E HTTP 400 rows=0 match
+20.4 F HTTP 400 rows=0 match
+20.4 G HTTP 400 rows=0 match
+20.4 H HTTP 302 rows=1 match
+20.5 confirm_password
+20.5 A HTTP 400 rows=0 match
+20.5 B HTTP 400 rows=0 match
+20.5 C HTTP 302 rows=1 match
+20.5 D HTTP 302 rows=1 match
+20.5 E HTTP 400 rows=0 match
+20.5 F HTTP 400 rows=0 match
+20.5 G HTTP 400 rows=0 match
+20.5 H HTTP 302 rows=1 match
+20.6 email
+20.6 A HTTP 400 signedIn=false match
+20.6 B HTTP 400 signedIn=false match
+20.6 C HTTP 401 signedIn=false match
+20.6 D HTTP 401 signedIn=false match
+20.6 E HTTP 400 signedIn=false match
+20.6 F HTTP 400 signedIn=false match
+20.6 G HTTP 400 signedIn=false match
+20.6 H HTTP 302 signedIn=true match
+20.7 password
+20.7 A HTTP 400 signedIn=false match
+20.7 B HTTP 401 signedIn=false match
+20.7 C HTTP 401 signedIn=false match
+20.7 D HTTP 401 signedIn=false match
+20.7 E HTTP 400 signedIn=false match
+20.7 F HTTP 401 signedIn=false match
+20.7 G HTTP 401 signedIn=false match
+20.7 H HTTP 401 signedIn=false match
+20.8 title
+20.8 A HTTP 400 rows=0 savedLength=- match
+20.8 B HTTP 400 rows=0 savedLength=- match
+20.8 C HTTP 302 rows=1 savedLength=3 match
+20.8 D HTTP 302 rows=1 savedLength=150 match
+20.8 E HTTP 400 rows=0 savedLength=- match
+20.8 F HTTP 400 rows=0 savedLength=- match
+20.8 G HTTP 302 rows=1 savedLength=7 match
+20.8 H HTTP 302 rows=1 savedLength=3 match
+20.9 description
+20.9 A HTTP 400 rows=0 savedLength=- match
+20.9 B HTTP 400 rows=0 savedLength=- match
+20.9 C HTTP 302 rows=1 savedLength=10 match
+20.9 D HTTP 302 rows=1 savedLength=2000 match
+20.9 E HTTP 400 rows=0 savedLength=- match
+20.9 F HTTP 400 rows=0 savedLength=- match
+20.9 G HTTP 400 rows=0 savedLength=- match
+20.9 H HTTP 302 rows=1 savedLength=11 match
+20.10 location
+20.10 A HTTP 400 rows=0 savedLength=- match
+20.10 B HTTP 400 rows=0 savedLength=- match
+20.10 C HTTP 302 rows=1 savedLength=3 match
+20.10 D HTTP 302 rows=1 savedLength=255 match
+20.10 E HTTP 400 rows=0 savedLength=- match
+20.10 F HTTP 400 rows=0 savedLength=- match
+20.10 G HTTP 302 rows=1 savedLength=7 match
+20.10 H HTTP 302 rows=1 savedLength=3 match
+20.11 title
+20.11 A HTTP 400 rows=1 savedLength=11 match
+20.11 B HTTP 400 rows=1 savedLength=11 match
+20.11 C HTTP 302 rows=1 savedLength=3 match
+20.11 D HTTP 302 rows=1 savedLength=150 match
+20.11 E HTTP 400 rows=1 savedLength=11 match
+20.11 F HTTP 400 rows=1 savedLength=11 match
+20.11 G HTTP 302 rows=1 savedLength=7 match
+20.11 H HTTP 302 rows=1 savedLength=3 match
+20.12 description
+20.12 A HTTP 400 rows=1 savedLength=15 match
+20.12 B HTTP 400 rows=1 savedLength=15 match
+20.12 C HTTP 302 rows=1 savedLength=10 match
+20.12 D HTTP 302 rows=1 savedLength=2000 match
+20.12 E HTTP 400 rows=1 savedLength=15 match
+20.12 F HTTP 400 rows=1 savedLength=15 match
+20.12 G HTTP 400 rows=1 savedLength=15 match
+20.12 H HTTP 302 rows=1 savedLength=11 match
+20.13 location
+20.13 A HTTP 400 rows=1 savedLength=8 match
+20.13 B HTTP 400 rows=1 savedLength=8 match
+20.13 C HTTP 302 rows=1 savedLength=3 match
+20.13 D HTTP 302 rows=1 savedLength=255 match
+20.13 E HTTP 400 rows=1 savedLength=8 match
+20.13 F HTTP 400 rows=1 savedLength=8 match
+20.13 G HTTP 302 rows=1 savedLength=7 match
+20.13 H HTTP 302 rows=1 savedLength=3 match
+20.14 message
+20.14 A HTTP 400 rows=0 savedLength=- match
+20.14 B HTTP 400 rows=0 savedLength=- match
+20.14 C HTTP 302 rows=1 savedLength=10 match
+20.14 D HTTP 302 rows=1 savedLength=1000 match
+20.14 E HTTP 400 rows=0 savedLength=- match
+20.14 F HTTP 400 rows=0 savedLength=- match
+20.14 G HTTP 400 rows=0 savedLength=- match
+20.14 H HTTP 302 rows=1 savedLength=11 match
+20.15 search
+20.15 A HTTP 200 matches=3 searchLength=0 match
+20.15 B HTTP 200 matches=3 searchLength=1 match
+20.15 C HTTP 200 matches=3 searchLength=0 match
+20.15 D HTTP 200 matches=0 searchLength=100 match
+20.15 E HTTP 200 matches=0 searchLength=100 match
+20.15 F HTTP 200 matches=3 searchLength=1 match
+20.15 G HTTP 200 matches=0 searchLength=7 match
+20.15 H HTTP 200 matches=3 searchLength=3 match
+20.16 search
+20.16 A HTTP 200 matches=3 searchLength=0 match
+20.16 B HTTP 200 matches=3 searchLength=1 match
+20.16 C HTTP 200 matches=3 searchLength=0 match
+20.16 D HTTP 200 matches=0 searchLength=100 match
+20.16 E HTTP 200 matches=0 searchLength=100 match
+20.16 F HTTP 200 matches=3 searchLength=1 match
+20.16 G HTTP 200 matches=0 searchLength=7 match
+20.16 H HTTP 200 matches=3 searchLength=3 match
+20.17 search
+20.17 A HTTP 200 matches=3 searchLength=0 match
+20.17 B HTTP 200 matches=3 searchLength=1 match
+20.17 C HTTP 200 matches=3 searchLength=0 match
+20.17 D HTTP 200 matches=0 searchLength=100 match
+20.17 E HTTP 200 matches=0 searchLength=100 match
+20.17 F HTTP 200 matches=0 searchLength=1 match
+20.17 G HTTP 200 matches=0 searchLength=7 match
+20.17 H HTTP 200 matches=3 searchLength=3 match
+20.18 - HTTP 400 rows=0 That file is not a valid image. match
+20.19 - HTTP 400 rows=0 Date lost or found is required. match
+20.20 - HTTP 400 rows=0 Passwords do not match. match

@@ -1,0 +1,4 @@
+2026-12-26T05:05:33.481Z
+campus_lost_found_lab11
+SELECT id,title,item_type,status,image IS NULL AS no_photo FROM items WHERE id=3
+[{"id":3,"title":"LabBlue Umbrella","item_type":"found","status":"found","no_photo":1}]

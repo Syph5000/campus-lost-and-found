@@ -1,0 +1,16 @@
+2026-12-26T05:33:40.370Z
+Automated HTTP checks in isolated MySQL schema lab11_checks_1798263219414
+Dashboard screenshot compared with original lab counts [{"users":3,"reports":9,"open_reports":"8","claimed":"1","returned":"0"}]
+17.1 filter 200 ["LabBlue Bag","Open"]
+17.2 edit HTTP 302 Lab West on reload true [{"location":"Lab West","item_type":"lost"}]
+17.3 S2 403 dashboard stats false
+17.4 admin POST 302 S2 /admin 200
+17.4 student POST 302 S2 /admin 403
+17.5 A1 row You true form present false
+18.1 guest 302 /login form false
+18.2 [{"bcrypt_shape":1,"plaintext_match":0}]
+18.4 400 true [{"Pe_rows":0}]
+18.5 302 true true markup false
+18.7 401,401,401,401,401,429 guest /report /login
+19.2 before restart [{"id":1,"title":"LabBlue Bag","location":"Lab West","description":"Blue zipper bag","category":"Personal Items","item_type":"lost","status":"lost","date_lost_found":"2026-12-26","image":null}] unchanged true reopened 200
+19.3 after restart /my-reports 200 bag true
