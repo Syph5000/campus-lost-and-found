@@ -1,0 +1,4 @@
+2026-12-26T05:08:26.291Z
+campus_lost_found_lab11
+SELECT c.id,c.item_id,i.title,c.status,c.message FROM claims c JOIN users u ON u.id=c.claimant_id JOIN items i ON i.id=c.item_id WHERE c.item_id=2 AND u.email='s2@example.test'
+[{"id":1,"item_id":2,"title":"LabBlue Cap","status":"pending","message":"My initials ZZ are inside the cap."}]

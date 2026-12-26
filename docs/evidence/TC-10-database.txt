@@ -1,0 +1,4 @@
+2026-12-26T04:52:19.082Z
+campus_lost_found_lab11
+SELECT i.id,i.title,i.status,CHAR_LENGTH(i.title) AS characters,u.email='s1@example.test' AS S1 FROM items i JOIN users u ON u.id=i.user_id WHERE i.title='Pen'
+[{"id":4,"title":"Pen","status":"lost","characters":3,"S1":1}]

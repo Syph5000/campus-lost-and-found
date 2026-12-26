@@ -1,0 +1,4 @@
+2026-12-26T05:30:18.107Z
+campus_lost_found_lab11
+SELECT i.id AS item_id,i.title,i.status AS item_status,o.email='s1@example.test' AS owner_S1,o.role,c.id AS claim_id,c.status AS claim_status,u.email='s2@example.test' AS claimant_S2,c.message='My initials ZZ are inside the cap.' AS proof_matches FROM items i JOIN users o ON o.id=i.user_id LEFT JOIN claims c ON c.item_id=i.id LEFT JOIN users u ON u.id=c.claimant_id WHERE i.id=9
+[{"item_id":9,"title":"Kiwi Cap","item_status":"found","owner_S1":1,"role":"student","claim_id":4,"claim_status":"pending","claimant_S2":1,"proof_matches":1}]

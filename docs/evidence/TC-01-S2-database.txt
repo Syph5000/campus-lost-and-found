@@ -1,0 +1,4 @@
+2026-12-26T04:38:07.505Z
+campus_lost_found_lab11
+SELECT COUNT(*) AS matching_rows, SUM(role='student' AND full_name='Lab Beta' AND student_id='LAB-002' AND email='s2@example.test') AS exact_student_rows FROM users WHERE email='s2@example.test' OR student_id='LAB-002'
+[{"matching_rows":1,"exact_student_rows":"1"}]

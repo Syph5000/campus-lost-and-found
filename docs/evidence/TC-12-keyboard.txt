@@ -1,0 +1,134 @@
+{
+  "method": "Automated Chrome keyboard events, separate S1 run",
+  "date": "2026-12-26T05:02:50.640Z",
+  "values": [
+    "lost",
+    "KeyLab Two",
+    "Blue zipper bag",
+    "Personal Items",
+    "Lab East",
+    "2026-12-26",
+    "",
+    "",
+    ""
+  ],
+  "focusColumns": [
+    "control",
+    "focus-visible",
+    "outline",
+    "shadow",
+    "border"
+  ],
+  "log": [
+    [
+      "CSPC\nLost and Found",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(16, 42, 86)"
+    ],
+    [
+      "Home",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(36, 52, 79)"
+    ],
+    [
+      "Browse Items",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(36, 52, 79)"
+    ],
+    [
+      "My Reports",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(36, 52, 79)"
+    ],
+    [
+      "+ Report Item",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(52, 95, 165)"
+    ],
+    [
+      "Logout",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(36, 52, 79)"
+    ],
+    [
+      "item_type",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "title",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "description",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "category",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "location",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "date_lost_found",
+      true,
+      "3px none rgb(36, 52, 79)",
+      "rgba(49, 91, 147, 0.1) 0px 0px 0px 3px",
+      "rgb(49, 91, 147)"
+    ],
+    [
+      "date_lost_found",
+      false,
+      "3px none rgb(36, 52, 79)",
+      "none",
+      "rgb(215, 223, 235)"
+    ],
+    [
+      "image",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(120, 132, 154)"
+    ],
+    [
+      "Submit Report",
+      true,
+      "1px auto rgb(16, 16, 16)",
+      "none",
+      "rgb(255, 255, 255)"
+    ]
+  ],
+  "result": [
+    "/my-reports",
+    1,
+    true
+  ]
+}

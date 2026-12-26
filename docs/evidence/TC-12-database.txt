@@ -1,0 +1,4 @@
+2026-12-26T04:56:21.480Z
+campus_lost_found_lab11
+SELECT i.id,i.title,i.item_type,i.status,u.email='s1@example.test' AS S1 FROM items i JOIN users u ON i.user_id=u.id WHERE i.title='KeyLab'
+[{"id":5,"title":"KeyLab","item_type":"found","status":"found","S1":1}]

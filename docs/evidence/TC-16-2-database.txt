@@ -1,0 +1,4 @@
+2026-12-26T05:21:05.253Z
+campus_lost_found_lab11
+SELECT i.id AS item_id,i.title,i.status AS item_status,c.id AS claim_id,c.status AS claim_status,u.email='s2@example.test' AS is_S2 FROM items i JOIN claims c ON c.item_id=i.id JOIN users u ON u.id=c.claimant_id WHERE i.id=7 AND c.id=2
+[{"item_id":7,"title":"Jade Cap","item_status":"found","claim_id":2,"claim_status":"rejected","is_S2":1}]

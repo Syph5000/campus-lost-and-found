@@ -1,0 +1,4 @@
+2026-12-26T05:31:17.171Z
+campus_lost_found_lab11
+SELECT i.id,i.title,i.status AS item_status,c.id AS claim_id,c.status AS claim_status FROM items i JOIN claims c ON c.item_id=i.id WHERE i.id=9 AND c.id=4
+[{"id":9,"title":"Kiwi Cap","item_status":"found","claim_id":4,"claim_status":"pending"}]
