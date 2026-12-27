@@ -1,7 +1,7 @@
 # Lab 1.2 | Report creation and editing
 
 **Presenter notes · 15 minutes · Build 061fbb6**
-This is a rehearsal guide. Record the actual discussion in the [inspection report](inspection-report.md). Keep proposed fixes for a separate discussion.
+This is a rehearsal guide. Record the actual discussion in the [walkthrough record](inspection-tracker.md#walkthrough-of-this-project). Keep proposed fixes for a separate discussion.
 
 ## 0–3 minutes · Who can open a report?
 
