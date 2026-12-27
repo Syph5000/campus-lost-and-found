@@ -44,3 +44,29 @@ describe('Student reports and access rules', () => {
         await agent.get('/admin').expect(403).expect(/permission to view this page/);
     });
 });
+
+describe('IN-01 administrator-only deletion', () => {
+    it.each([
+        ['s1@example.test', 'student', 'returned', 403, 1],
+        ['s2@example.test', 'student', 'claimed', 403, 1],
+        ['a1@example.test', 'admin', 'lost', 302, 1],
+        ['a1@example.test', 'admin', 'returned', 302, 0],
+        ['a1@example.test', 'admin', 'claimed', 302, 0]
+    ])('%s deleting a %s portal fixture with status %s', async (email, portal, status, code, remaining) => {
+        const [row] = await db.execute(
+            'INSERT INTO items (user_id,title,description,category,location,date_lost_found,item_type,status) VALUES (1,?,?,?,?,CURDATE(),?,?)',
+            ['Deletion fixture', 'Blue zipper bag', 'Personal Items', 'Lab East', status === 'claimed' ? 'found' : 'lost', status]
+        );
+        try {
+            const agent = await loginAs(email, portal);
+            const _csrf = await csrfFrom(agent, '/report');
+            const path = '/items/' + row.insertId;
+            const response = await agent.post(path + '/delete').type('form').send({ _csrf }).expect(code);
+            if (code === 302) expect(response.headers.location).toBe(remaining ? path : '/admin/items');
+            const [rows] = await db.execute('SELECT id FROM items WHERE id = ?', [row.insertId]);
+            expect(rows).toHaveLength(remaining);
+        } finally {
+            await db.execute('DELETE FROM items WHERE id = ?', [row.insertId]);
+        }
+    });
+});

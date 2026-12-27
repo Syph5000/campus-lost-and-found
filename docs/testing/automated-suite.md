@@ -17,7 +17,7 @@ During setup, MariaDB reported a corrupt permissions index while granting access
 
 ## Results
 
-[Two consecutive runs](test-run.txt) passed all 16 tests. The startup smoke check used the test database on a temporary application port. The health check, student login and My Reports succeeded. [Three mutations](mutation-check.md) were caught. [Counterpart inspection](inspection-report.md) is pending.
+[Two consecutive runs](test-run.txt) passed all 16 tests. The startup smoke check used the test database on a temporary application port. The health check, student login and My Reports succeeded. [Three mutations](mutation-check.md) were caught. These results predate the inspection changes. See the [inspection tracker](inspection-tracker.md).
 
 | Lab 1.1 basis | Automated coverage |
 | --- | --- |
@@ -29,8 +29,12 @@ During setup, MariaDB reported a corrupt permissions index while granting access
 | TC-07 | A second student receives 403 on the protected edit page. |
 | TC-17 | A student receives 403 on the administrator dashboard. |
 
+### Inspection regression coverage
+
+IN-01 and IN-02 map the administrator-only deletion rule in [the item controller](../../controllers/itemController.js) to [route authorization](../../routes/items.js) and [five route tests](../../tests/routes.test.js). Student owners and other students receive 403. Administrators retain open reports and can delete claimed or returned reports. Each test checks database state. [Two subsequent runs](inspection-runs.txt) passed all 21 tests each.
+
 The login helper keeps the session cookie and obtains genuine CSRF tokens from each form. The app keeps its existing validation messages and HTTP 400 for invalid reports. The [earlier manual results](review.md) refer to their original build. Automated passes do not replace incomplete manual evidence.
 
 ## Remaining coursework
 
-Complete the walkthrough and counterpart inspection, exchange reports, track received findings and obtain a reviewed merge. Confirm the Week 13 heuristic, accessibility and inclusive design evidence for the combined rubric. The Lab 1.1 testing documents are already present.
+Complete the walkthrough and counterpart inspection, send the outgoing report and obtain a reviewed merge. Confirm the Week 13 heuristic, accessibility and inclusive design evidence for the combined rubric. The Lab 1.1 testing documents are already present.

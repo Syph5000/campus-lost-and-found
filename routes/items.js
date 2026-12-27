@@ -1,7 +1,7 @@
 const express = require('express');
 const router = express.Router();
 const items = require('../controllers/itemController');
-const { requireLogin } = require('../middleware/auth');
+const { requireLogin, requireRole } = require('../middleware/auth');
 const { uploadImage } = require('../middleware/upload');
 const { verifyCsrf } = require('../middleware/csrf');
 
@@ -24,6 +24,6 @@ router.get('/items/:id/edit', requireLogin, items.editForm);
 router.post('/items/:id/edit', requireLogin, uploadImage('image'), verifyCsrf, items.editSubmit);
 
 router.post('/items/:id/returned', requireLogin, items.markReturned);
-router.post('/items/:id/delete', requireLogin, items.remove);
+router.post('/items/:id/delete', requireRole('admin'), items.remove);
 
 module.exports = router;

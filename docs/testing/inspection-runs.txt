@@ -1,0 +1,81 @@
+Run 1
+> campus-lost-and-found@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 Lab12
+
+stdout | tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+MySQL database connected successfully!
+
+ ✓ tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7 171ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-04 valid report redirects with 303 and saves once 101ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 invalid report retains Pe and saves nothing 98ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 guest is redirected to login 3ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7 85ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-17 a student cannot open the admin dashboard 85ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > s1@example.test deleting a student portal fixture with status returned 96ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > s2@example.test deleting a student portal fixture with status claimed 93ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status lost 90ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status returned 91ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status claimed 89ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 2 3ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 3 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 150 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 151 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-09 requires a nonblank title 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-18 preserves an apostrophe and trims outer spaces 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a short description 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a two-character location 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 requires a report date 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects short ownership proof 0ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  16:45:11
+   Duration  4.49s (import 70%, tests 28%, transform 1%, worker 1%)
+
+stderr | tests/routes.test.js
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+Run 2
+> campus-lost-and-found@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 Lab12
+
+stdout | tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+MySQL database connected successfully!
+
+ ✓ tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7 147ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-04 valid report redirects with 303 and saves once 110ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 invalid report retains Pe and saves nothing 101ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 guest is redirected to login 4ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7 84ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-17 a student cannot open the admin dashboard 83ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > s1@example.test deleting a student portal fixture with status returned 115ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > s2@example.test deleting a student portal fixture with status claimed 94ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status lost 90ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status returned 90ms
+ ✓ tests/routes.test.js > IN-01 administrator-only deletion > a1@example.test deleting a admin portal fixture with status claimed 90ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 2 3ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 3 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 150 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 151 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-09 requires a nonblank title 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-18 preserves an apostrophe and trims outer spaces 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a short description 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a two-character location 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 requires a report date 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects short ownership proof 0ms
+
+ Test Files  2 passed (2)
+      Tests  21 passed (21)
+   Start at  16:45:17
+   Duration  2.21s (tests 67%, import 31%, worker 2%)
+
+stderr | tests/routes.test.js
+◇ injected env (0) from .env
+◇ injected env (0) from .env
