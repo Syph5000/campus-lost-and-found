@@ -3,7 +3,7 @@
 A web system where CSPC students report lost and found belongings, browse and search reports, and submit claim tickets; administrators verify claims and manage reports and users.
 
 **Repository:** https://github.com/Syph5000/campus-lost-and-found
-**Live URL:** `<https://your-app.example>` (HTTPS, managed MySQL database) - demo credentials are in the brief handed to the panel, never in this file.
+**Live URL** Pending first verified HTTPS deployment. See the [deployment record](docs/deployment/deployment-record.md).
 
 ## Who uses it
 
@@ -19,14 +19,14 @@ Node.js 20+ - Express 5 - EJS views - MySQL (mysql2) - express-session with a My
 
 ## Set up from a clean clone
 
-1. Install Node.js 20 or later and MySQL 8 (or MariaDB 10.6+), and make sure MySQL is running.
-2. `git clone <repository url>` then `cd campus-lost-and-found`
-3. `npm install`
-4. Create the database and tables (this also creates the database `campus_lost_found`): `mysql -u root -p < db/schema.sql`
+1. Install Node.js 24 LTS (tested with 24.20.0) and MySQL 8 or MariaDB 10.6+. Start the database. The test runner needs a newer runtime than the application minimum of Node 20.
+2. `git clone https://github.com/Syph5000/campus-lost-and-found.git` then `cd campus-lost-and-found`
+3. Run `npm ci` using the committed lockfile.
+4. In MySQL Workbench, open a local connection. Choose **File > Open SQL Script**, select `db/schema.sql` and run it on the local development server. Use the [cloud procedure](docs/deployment/deployment-record.md) for TiDB.
 5. Copy the example settings: `cp .env.example .env` (Windows: `copy .env.example .env`)
-6. Open `.env`. Set `DB_USER` and `DB_PASSWORD` to your MySQL account. Generate a secret and paste it after `SESSION_SECRET=`:
-   `node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"`
-7. Create the first administrator: `ADMIN_PASSWORD='Choose-a-password1' node scripts/create-admin.js "Admin Name" admin@example.com ADMIN-001` (Windows PowerShell: `$env:ADMIN_PASSWORD='Choose-a-password1'; node scripts/create-admin.js "Admin Name" admin@example.com ADMIN-001`)
+6. Open `.env`. Set `DB_USER` and `DB_PASSWORD` to your MySQL account. Set `SESSION_SECRET` to an independently generated local random value of at least 32 characters. Keep production settings separate.
+7. Run `npm run dev` or `npm start`, open http://localhost:3000 and register at `/register`.
+8. For local admin access, register a dedicated fictional account and follow the [first administrator procedure](docs/deployment/deployment-record.md#first-administrator) on your local development database.
 8. `npm run dev` (or `npm start`) and open http://localhost:3000 . Students register at `/register`.
 
 ## Environment variables
@@ -79,12 +79,12 @@ The suite and its limits are described in `docs/testing/automated-suite.md`. Man
 
 ## Deployment
 
-- **Host:** `<approved host>` - app name `<name>`; managed MySQL `<service>`.
+- **Target:** Render Free web service, branch `main`, TiDB Cloud Starter in Singapore if available. Use Node 24 and health path `/health`.
 - **Build command:** `npm ci` - **Start command:** `npm start`
-- **Settings on the host:** every variable in the table above, `NODE_ENV=production`, `DB_SSL=true` if required, and the generated `SESSION_SECRET` (typed only into the host's settings page).
+- **Environment:** Set `NODE_ENV=production`, `DB_PORT=4000`, `DB_SSL=true`, private TiDB settings and a new `SESSION_SECRET` in Render. Let Render supply `PORT`. See the [deployment record](docs/deployment/deployment-record.md).
 - **Apply a schema change:** `mysql -h <host> -P <port> -u <user> -p <dbname> < db/schema-tables-only.sql` (the host already created the database, so the file has no CREATE DATABASE line) for new tables; for changed columns write an `ALTER TABLE` file in `db/` and run it the same way. Record it in the deployment record.
 - **Read the logs:** the host's Logs page; open it before opening the site.
-- **Roll back:** redeploy the previous release from the host's deploy history (or `git revert <commit>` and push). The schema only grows, so an older release still runs.
+- **Roll back:** Follow the [turnover note](docs/deployment/turnover.md). Application rollback leaves database changes in place.
 - **Uploaded photos:** saved in `public/uploads/` on the server's disk. Many free hosts erase that folder on every deploy; see Known issues.
 
 ## Known issues
@@ -95,7 +95,7 @@ Open findings from the manual test run (`docs/testing/defect-log.md`, build 7ded
 - Reporter cannot approve a claim on their own report (DEF-002, Minor, P2). Same cause and same workaround.
 - The admin setup script `scripts/create-admin.js` contains SQL instead of calling a model (DEF-003, Minor, P3). It works; it only breaks the "SQL only in models" rule.
 - Administrator-only deletion of reports was fixed after the counterpart inspection (finding IN-01), so it is not a known issue any more.
-- Uploaded photos are stored in `public/uploads/` on the server's disk. On a host without a persistent disk they disappear after a redeploy or restart. `<confirm for your host>`
+- [Render Free](https://render.com/docs/free) sleeps after 15 idle minutes. Allow about a minute for a cold start. Uploaded photos are lost on restart or redeploy. Omit photos from the demo.
 - The login lock-out counter is kept in memory, so it resets when the server restarts and is not shared between servers.
 
 ## AI-use disclosure
@@ -104,7 +104,7 @@ Taken from `docs/testing/ai-assisted-development-log.md` and `docs/testing/lab12
 
 - ChatGPT helped with: the Node.js, Express, EJS and MySQL folder organisation and setup; the navbar, homepage, hero, cards, statistics and CSS; the student dashboard layout; the Reports and My Reports pages; and troubleshooting dependencies, MySQL connections and CSS conflicts. The developer adapted the suggestions to the requirements.
 - Codex helped with: the Laboratory 1.1 test documentation, the Laboratory 1.2 automated test suite and inspection documents, and the changes made after the counterpart inspection (administrator-only deletion, bound query limits, password byte check, removed unused model functions, login and claim-review helpers). Tests are the check on that work; they do not show who wrote the code.
-- Not yet confirmed (write the real answer before submitting): who wrote the database schema, authentication logic, security validation, uploads, search logic, claims and admin tools, and whether AI tools were used for them.
+- Codex assisted with Lab 1.3 documentation and local verification. Member attribution and tool use for schema, authentication, validation, uploads, search, claims and administration still require individual confirmation.
 
 ## Licence
 

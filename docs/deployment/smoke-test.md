@@ -1,13 +1,14 @@
 # Smoke test of the live site
 
-URL tested: `<https://your-app.example>`   Date: `<date, time>`   Tester: `<name>`
+**Pending live deployment.** Record the public HTTPS URL, deployed commit, date, time and tester before running checks.
 Save the terminal output as text and one screenshot per browser check in docs/evidence/. Use invented data only.
 
 ## Terminal checks (use curl.exe in PowerShell, because plain curl there is another command)
 
-```
-curl.exe -i https://your-app.example/health
-curl.exe -i https://your-app.example/my-reports
+```powershell
+$site = (Read-Host "Public HTTPS service URL").TrimEnd("/")
+curl.exe -sS -o - -w "\nHTTP %{http_code}\n" "$site/health"
+curl.exe -sS -o NUL -w "HTTP %{http_code} redirect=%{redirect_url}\n" "$site/my-reports"
 ```
 
 | Check | Expected | Actual | Pass? |
@@ -24,4 +25,8 @@ curl.exe -i https://your-app.example/my-reports
 | Main task: report a found item (title `Black umbrella`, location `Library`) | "Your report was submitted. Thank you for helping!" and the item is listed in My Reports | smoke-3-report.png | |
 | Log in as the administrator; act on that record: a second student claims the item, the administrator approves | The claim shows approved in the second student's My Reports | smoke-4-admin.png | |
 | Log out, then open /my-reports | Redirected to /login | smoke-5-logout.png | |
-| Restart the app on the host, then reload a page | Still logged in (sessions are in MySQL) | smoke-6-restart.png | |
+| Restart the app on the host, then reload My Reports in the same signed-in browser | Still logged in | smoke-6-restart.png | |
+
+## Session evidence
+
+Sign in immediately before the restart. Run `SELECT COUNT(*) FROM sessions;` in the selected lab schema and record the count only. Restart the Render service without changing its environment. Reload My Reports in the same browser before the 60-minute timeout. Capture the signed-in result with fictional data. A positive row count alone cannot show that the same login survived. Keep credentials, connection dialogs, cookies and session identifiers out of evidence.

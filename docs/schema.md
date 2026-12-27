@@ -1,6 +1,6 @@
 # Schema documentation
 
-Retention values are proposals: confirm them with your group and instructor.
+Retention describes current behavior. There is no documented scheduled account or report purge. Deleting a report removes its claims. Deleting a user removes their reports and claims. This is not an approved retention policy.
 
 | Table.column | Type | Purpose | Required | Retention |
 | --- | --- | --- | --- | --- |
@@ -22,10 +22,10 @@ Retention values are proposals: confirm them with your group and instructor.
 | items.image | VARCHAR(255) | Path of the optional photo under public/uploads | No | Deleted with the report |
 | items.status | ENUM('lost','found','claimed','returned') | Progress of the report | Yes | While the report exists |
 | items.created_at | TIMESTAMP | When the report was filed | Yes | While the report exists |
-| claims.id | INT, auto | Primary key | Yes | While the item exists |
-| claims.item_id | INT, FK items.id, cascade delete | The item being claimed | Yes | While the item exists |
-| claims.claimant_id | INT, FK users.id, cascade delete | Who is claiming | Yes | While the item exists |
-| claims.message | TEXT | Proof of ownership (10-1000 characters), seen by administrators and the claimant | Yes (form) | While the item exists |
-| claims.status | ENUM('pending','approved','rejected') | Result of the administrator's review | Yes (default pending) | While the item exists |
-| claims.created_at | TIMESTAMP | When the claim was filed | Yes | While the item exists |
-| sessions.* | created by express-mysql-session (production only) | Server-side login sessions | Automatic | Expires after 60 minutes of inactivity |
+| claims.id | INT, auto | Primary key | Yes | Until report or claimant deletion |
+| claims.item_id | INT, FK items.id, cascade delete | The item being claimed | Yes | Until report or claimant deletion |
+| claims.claimant_id | INT, FK users.id, cascade delete | Who is claiming | Yes | Until report or claimant deletion |
+| claims.message | TEXT | Proof of ownership (10-1000 characters), seen by administrators and the claimant | Yes (form) | Until report or claimant deletion |
+| claims.status | ENUM('pending','approved','rejected') | Result of the administrator's review | Yes (default pending) | Until report or claimant deletion |
+| claims.created_at | TIMESTAMP | When the claim was filed | Yes | Until report or claimant deletion |
+| sessions.* | created by express-mysql-session (production only) | Server-side login sessions | Automatic | Rolling 60-minute login expiry. Expired rows are cleaned up separately. |
