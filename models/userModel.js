@@ -16,14 +16,6 @@ async function findById(id) {
     return rows[0] || null;
 }
 
-async function existsByStudentIdOrEmail(studentId, email) {
-    const [rows] = await pool.execute(
-        'SELECT id FROM users WHERE student_id = ? OR email = ?',
-        [studentId, email]
-    );
-    return rows.length > 0;
-}
-
 async function emailTaken(email) {
     const [rows] = await pool.execute('SELECT id FROM users WHERE email = ?', [email]);
     return rows.length > 0;
@@ -64,6 +56,6 @@ async function count() {
 }
 
 module.exports = {
-    findByEmail, findById, existsByStudentIdOrEmail, emailTaken, studentIdTaken, create,
+    findByEmail, findById, emailTaken, studentIdTaken, create,
     listWithActivity, setRole, count
 };

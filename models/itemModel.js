@@ -26,7 +26,8 @@ async function listRecent(limit = 4) {
          FROM items
          LEFT JOIN users ON items.user_id = users.id
          ORDER BY items.created_at DESC, items.id DESC
-         LIMIT ${Number(limit)}`
+         LIMIT ?`,
+        [limit]
     );
     return rows;
 }

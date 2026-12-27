@@ -76,7 +76,9 @@ function validateRegistration(body = {}) {
     }
 
     if (!password) errors.push('Password is required.');
-    else if (lengthProblem('Password', password, LIMITS.password)) {
+    else if (Buffer.byteLength(password, 'utf8') > LIMITS.password.max) {
+        errors.push(`Password must be ${LIMITS.password.max} UTF-8 bytes or fewer.`);
+    } else if (lengthProblem('Password', password, LIMITS.password)) {
         errors.push(lengthProblem('Password', password, LIMITS.password));
     } else if (!/[A-Za-z]/.test(password) || !/\d/.test(password)) {
         errors.push('Password must contain at least one letter and one number.');
@@ -98,6 +100,7 @@ function validateLogin(body = {}) {
     }
 
     if (!password) errors.push('Please enter your password.');
+    // Keep the legacy sign-in limit for accounts created before the registration byte check.
     else if (password.length > LIMITS.password.max) errors.push('Invalid email or password.');
 
     return { errors, values: { email, password } };

@@ -1,0 +1,76 @@
+> campus-lost-and-found@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.2 <isolated-run>
+
+stdout | tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+MySQL database connected successfully!
+
+ × tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7 142ms
+   → expected 200 "OK", got 403 "Forbidden"
+ ✓ tests/routes.test.js > Student reports and access rules > TC-04 valid report redirects with 303 and saves once 117ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 invalid report retains Pe and saves nothing 114ms
+ ✓ tests/routes.test.js > Student reports and access rules > TC-18 guest is redirected to login 4ms
+ × tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7 92ms
+   → expected 403 "Forbidden", got 200 "OK"
+ ✓ tests/routes.test.js > Student reports and access rules > TC-17 a student cannot open the admin dashboard 94ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 2 3ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 3 1ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 150 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-10/11/20 title length 151 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-09 requires a nonblank title 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-18 preserves an apostrophe and trims outer spaces 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a short description 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects a two-character location 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 requires a report date 0ms
+ ✓ tests/validation.test.js > Report and claim rules from Lab 1.1 > TC-20 rejects short ownership proof 1ms
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  17:54:23
+   Duration  1.91s (tests 49%, import 48%, worker 3%, transform 1%)
+
+
+stderr | tests/routes.test.js
+◇ injected env (0) from .env
+◇ injected env (0) from .env
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/routes.test.js > Student reports and access rules > TC-14 owner can open the edit form for report 7
+Error: expected 200 "OK", got 403 "Forbidden"
+ ❯ tests/routes.test.js:18:42
+     16|     it('TC-14 owner can open the edit form for report 7', async () => {
+     17|         const agent = await loginAs('s1@example.test');
+     18|         await agent.get('/items/7/edit').expect(200).expect(/value="La…
+       |                                          ^
+     19|     });
+     20|     it('TC-04 valid report redirects with 303 and saves once', async (…
+ ❯ Test._assertStatus ../node_modules/supertest/lib/test.js:535:14
+ ❯ ../node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction ../node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert ../node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert ../node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> ../node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/routes.test.js > Student reports and access rules > TC-07 another student cannot edit report 7
+Error: expected 403 "Forbidden", got 200 "OK"
+ ❯ tests/routes.test.js:40:42
+     38|     it('TC-07 another student cannot edit report 7', async () => {
+     39|         const agent = await loginAs('s2@example.test');
+     40|         await agent.get('/items/7/edit').expect(403).expect(/permissio…
+       |                                          ^
+     41|     });
+     42|     it('TC-17 a student cannot open the admin dashboard', async () => {
+ ❯ Test._assertStatus ../node_modules/supertest/lib/test.js:535:14
+ ❯ ../node_modules/supertest/lib/test.js:591:13
+ ❯ Test._assertFunction ../node_modules/supertest/lib/test.js:568:13
+ ❯ Test.assert ../node_modules/supertest/lib/test.js:432:23
+ ❯ localAssert ../node_modules/supertest/lib/test.js:382:38
+ ❯ Server.<anonymous> ../node_modules/supertest/lib/test.js:126:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
