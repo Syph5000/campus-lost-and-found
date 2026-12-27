@@ -74,6 +74,68 @@ exports.register = async (req, res) => {
     }
 };
 
+async function authenticate(ip, values, portal) {
+    const waitMs = limiter.lockedForMs(ip, values.email);
+
+    if (waitMs > 0) {
+        const minutes = Math.ceil(waitMs / 60000);
+        return { status: 429, error: `Too many failed sign-in attempts. Please try again in ${minutes} minute${minutes === 1 ? '' : 's'}.` };
+    }
+
+    const user = await userModel.findByEmail(values.email);
+
+    if (!user || !(await bcrypt.compare(values.password, user.password))) {
+        limiter.recordFailure(ip, values.email);
+        return { status: 401, error: 'Invalid email or password.' };
+    }
+
+    limiter.reset(ip, values.email);
+
+    // The administrator door only admits administrator accounts. This is
+    // checked after the password, so it never reveals which emails exist.
+    if (portal === 'admin' && user.role !== 'admin') {
+        return { status: 403, error: 'This account is not an administrator account. Use the Student login instead.' };
+    }
+    return { user };
+}
+
+function startSession(req, res, user, portal) {
+    const returnTo = req.session.returnTo;
+
+    // Prevent session fixation by creating a fresh session
+    req.session.regenerate((err) => {
+        if (err) {
+            console.error('Session error:', err);
+            return res.fail(500, 'Unable to start your session. Please try again.');
+        }
+
+        req.session.user = {
+            id: user.id,
+            full_name: user.full_name,
+            student_id: user.student_id,
+            email: user.email,
+            role: user.role
+        };
+
+        req.session.save((saveErr) => {
+            if (saveErr) {
+                console.error('Session save error:', saveErr);
+                return res.fail(500, 'Unable to save your session. Please try again.');
+            }
+
+            // Only follow same-site paths
+            const safeReturn =
+                typeof returnTo === 'string' &&
+                returnTo.startsWith('/') &&
+                !returnTo.startsWith('//')
+                    ? returnTo
+                    : portal === 'admin' ? '/admin' : '/';
+
+            res.redirect(safeReturn);
+        });
+    });
+}
+
 exports.login = async (req, res) => {
     const portal = portalOf((req.body || {}).portal);
     const fail = (status, error) =>
@@ -84,68 +146,9 @@ exports.login = async (req, res) => {
 
         if (errors.length > 0) return fail(400, errors);
 
-        const waitMs = limiter.lockedForMs(req.ip, values.email);
-
-        if (waitMs > 0) {
-            const minutes = Math.ceil(waitMs / 60000);
-            return fail(
-                429,
-                `Too many failed sign-in attempts. Please try again in ${minutes} minute${minutes === 1 ? '' : 's'}.`
-            );
-        }
-
-        const user = await userModel.findByEmail(values.email);
-
-        if (!user || !(await bcrypt.compare(values.password, user.password))) {
-            limiter.recordFailure(req.ip, values.email);
-            return fail(401, 'Invalid email or password.');
-        }
-
-        limiter.reset(req.ip, values.email);
-
-        // The administrator door only admits administrator accounts. This is
-        // checked after the password, so it never reveals which emails exist.
-        if (portal === 'admin' && user.role !== 'admin') {
-            return fail(
-                403,
-                'This account is not an administrator account. Use the Student login instead.'
-            );
-        }
-
-        const returnTo = req.session.returnTo;
-
-        // Prevent session fixation by creating a fresh session
-        req.session.regenerate((err) => {
-            if (err) {
-                console.error('Session error:', err);
-                return res.fail(500, 'Unable to start your session. Please try again.');
-            }
-
-            req.session.user = {
-                id: user.id,
-                full_name: user.full_name,
-                student_id: user.student_id,
-                email: user.email,
-                role: user.role
-            };
-
-            req.session.save((saveErr) => {
-                if (saveErr) {
-                    console.error('Session save error:', saveErr);
-                    return res.fail(500, 'Unable to save your session. Please try again.');
-                }
-
-                // Only follow same-site paths
-                const safeReturn =
-                    typeof returnTo === 'string' &&
-                    returnTo.startsWith('/') &&
-                    !returnTo.startsWith('//')
-                        ? returnTo
-                        : portal === 'admin' ? '/admin' : '/';
-
-                res.redirect(safeReturn);
-            });
-        });
+        const result = await authenticate(req.ip, values, portal);
+        if (result.error) return fail(result.status, result.error);
+        startSession(req, res, result.user, portal);
     } catch (error) {
         console.error('Login error:', error);
         fail(500, 'Something went wrong. Please try again.');

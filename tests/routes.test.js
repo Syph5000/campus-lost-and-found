@@ -2,6 +2,8 @@ const request = require('supertest');
 const app = require('../app');
 const db = require('../config/db').promise();
 const { loginAs, csrfFrom } = require('./helpers/session');
+const items = require('../models/itemModel');
+const claims = require('../models/claimModel');
 const report = require('./helpers/report');
 
 afterAll(async () => { await db.end(); });
@@ -67,6 +69,66 @@ describe('IN-01 administrator-only deletion', () => {
             expect(rows).toHaveLength(remaining);
         } finally {
             await db.execute('DELETE FROM items WHERE id = ?', [row.insertId]);
+        }
+    });
+});
+
+describe('Inspection regressions', () => {
+    it('IN-03 student home and My Reports render with the seeded account', async () => {
+        const agent = await loginAs('s1@example.test');
+        await agent.get('/').expect(200).expect(/Recent Items/);
+        const page = await agent.get('/my-reports').expect(200);
+        expect(page.text).toContain('LabBlue Bag');
+        expect(page.text).not.toContain('LabBlue Cap');
+    });
+
+    it('IN-04 recent reports respect the supplied limit', async () => {
+        expect(await items.listRecent(1)).toHaveLength(1);
+        expect(await items.listRecent(2)).toHaveLength(2);
+    });
+
+    it('IN-07 status query still filters on report type', async () => {
+        const agent = await loginAs('s1@example.test');
+        const page = await agent.get('/items?status=found').expect(200);
+        expect(page.text).toContain('LabBlue Cap');
+        expect(page.text).not.toContain('LabBlue Bag');
+    });
+
+    it('IN-08 the admin portal refuses student accounts', async () => {
+        const agent = request.agent(app);
+        const _csrf = await csrfFrom(agent, '/login?as=admin');
+        await agent.post('/login').type('form').send({
+            email: 's1@example.test', password: 'test-password', portal: 'admin', _csrf
+        }).expect(403);
+    });
+
+    it('IN-08 claim decisions preserve permissions, competing claims and finality', async () => {
+        const [item] = await db.execute(
+            'INSERT INTO items (user_id,title,description,category,location,date_lost_found,item_type,status) VALUES (1,?,?,?,?,CURDATE(),?,?)',
+            ['Claim fixture', 'Blue zipper bag', 'Personal Items', 'Lab East', 'found', 'found']
+        );
+        const itemId = item.insertId;
+        try {
+            const ids = [];
+            for (const claimant of [2, 3, 4]) {
+                const [result] = await db.execute(
+                    'INSERT INTO claims (item_id,claimant_id,message) VALUES (?,?,?)',
+                    [itemId, claimant, 'Test ownership detail']
+                );
+                ids.push(result.insertId);
+            }
+            const allow = () => true;
+            expect(await claims.review(ids[0], 'approve', () => false)).toEqual({ outcome: 'forbidden' });
+            expect(await claims.review(ids[0], 'reject', allow)).toEqual({ outcome: 'ok', itemId });
+            const [afterReject] = await db.execute('SELECT status FROM claims WHERE item_id = ? ORDER BY id', [itemId]);
+            expect(afterReject.map(row => row.status)).toEqual(['rejected', 'pending', 'pending']);
+            expect(await claims.review(ids[1], 'approve', allow)).toEqual({ outcome: 'ok', itemId });
+            expect(await claims.review(ids[2], 'approve', allow)).toEqual({ outcome: 'closed', itemId });
+            const [rows] = await db.execute('SELECT status FROM claims WHERE item_id = ? ORDER BY id', [itemId]);
+            expect(rows.map(row => row.status)).toEqual(['rejected', 'approved', 'rejected']);
+            expect((await items.findById(itemId)).status).toBe('claimed');
+        } finally {
+            await db.execute('DELETE FROM items WHERE id = ?', [itemId]);
         }
     });
 });

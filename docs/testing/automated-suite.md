@@ -15,7 +15,11 @@ The reset script checks the configured name and the active database before dropp
 
 During setup, MariaDB reported a corrupt permissions index while granting access to a new test account. The recorded runs used the existing local account with the dedicated test database. The reset script rejected a non-test database name in a separate negative check. No permissions table repair was attempted.
 
-## Results
+## Current results
+
+[Two final runs](remediation-runs.txt) passed 30 tests each, with 14 validation tests and 16 route or integration cases. See the [coverage map](lab12-coverage.md) and [inspection tracker](inspection-tracker.md).
+
+## Original results
 
 [Two consecutive runs](test-run.txt) passed all 16 tests. The startup smoke check used the test database on a temporary application port. The health check, student login and My Reports succeeded. [Three mutations](mutation-check.md) were caught. These results predate the inspection changes. See the [inspection tracker](inspection-tracker.md).
 
@@ -29,7 +33,7 @@ During setup, MariaDB reported a corrupt permissions index while granting access
 | TC-07 | A second student receives 403 on the protected edit page. |
 | TC-17 | A student receives 403 on the administrator dashboard. |
 
-### Inspection regression coverage
+### Initial inspection regression coverage
 
 IN-01 and IN-02 map the administrator-only deletion rule in [the item controller](../../controllers/itemController.js) to [route authorization](../../routes/items.js) and [five route tests](../../tests/routes.test.js). Student owners and other students receive 403. Administrators retain open reports and can delete claimed or returned reports. Each test checks database state. [Two subsequent runs](inspection-runs.txt) passed all 21 tests each.
 

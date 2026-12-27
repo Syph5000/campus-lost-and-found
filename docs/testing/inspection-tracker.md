@@ -15,7 +15,19 @@ The counterpart report identifies commit f8f25e1, 27 December 2026, 35 minutes. 
 | IN-07 — Clarify the browse type filter name | Trivial | [#39](https://github.com/Syph5000/campus-lost-and-found/issues/39) |
 | IN-08 — Separate login and claim review responsibilities | Trivial | [#40](https://github.com/Syph5000/campus-lost-and-found/issues/40) |
 
-IN-01 and IN-02 have a proposed route change and [regression evidence](inspection-runs.txt). IN-03 through IN-08 remain for triage. These are counterpart findings. The original report is retained separately.
+## Changes for review
+
+The findings refer to f8f25e1. All eight have changes on this branch. GitHub closure awaits merge. [Two final runs](remediation-runs.txt) passed 30 tests each. The [previous runs](inspection-runs.txt) cover the earlier 21-test suite.
+
+| Finding | Change and verification |
+| --- | --- |
+| IN-01 and IN-02 | Administrator middleware protects deletion. Five route cases check permissions, status eligibility and database state. |
+| IN-03 | [AI contribution and coverage map](lab12-coverage.md) distinguishes automated checks from manual evidence. |
+| IN-04 | The item query binds LIMIT through a placeholder. Tests request one and two rows. The unused recent-claims query was removed under IN-06. |
+| IN-05 | Registration checks UTF-8 bytes. ASCII and multibyte inputs pass at 72 and fail at 73 bytes. Sign-in keeps its existing limit for compatibility with previously registered accounts. |
+| IN-06 | Removed userModel.existsByStudentIdOrEmail and claimModel.listForAdmin, countByStatus and listRecent after checking tracked JavaScript for callers. Item model methods with similar names remain in use. |
+| IN-07 | The browse controller now uses itemType internally. The existing status query and template key are unchanged. The found filter includes the cap and excludes the lost bag. |
+| IN-08 | Login separates authentication from session creation. Claim review separates the locked read and decision writes while retaining one transaction. Tests cover portal permissions, rejected and competing claims, approval and finality. |
 
 ## Walkthrough of this project
 

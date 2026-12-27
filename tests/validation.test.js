@@ -1,4 +1,4 @@
-const { validateItem, validateClaimMessage } = require('../utils/validators');
+const { validateItem, validateClaimMessage, validateRegistration } = require('../utils/validators');
 const report = require('./helpers/report');
 const validate = body => validateItem(body, { needType: true });
 
@@ -38,5 +38,20 @@ describe('Report and claim rules from Lab 1.1', () => {
     it('TC-20 rejects short ownership proof', () => {
         expect(validateClaimMessage('Mine').errors)
             .toEqual(['Your proof of ownership must be at least 10 characters.']);
+    });
+});
+
+describe('IN-05 registration password byte limit', () => {
+    it.each([
+        ['ASCII 72', 'a1' + 'x'.repeat(70), true],
+        ['ASCII 73', 'a1' + 'x'.repeat(71), false],
+        ['UTF-8 72', 'a1' + '\u00e9'.repeat(35), true],
+        ['UTF-8 73', 'a1' + '\u00e9'.repeat(35) + 'x', false]
+    ])('%s bytes', (_, password, valid) => {
+        const { errors } = validateRegistration({
+            full_name: 'Lab Test', student_id: 'LAB-006', email: 'lab@example.test',
+            password, confirm_password: password
+        });
+        expect(errors).toEqual(valid ? [] : ['Password must be 72 UTF-8 bytes or fewer.']);
     });
 });

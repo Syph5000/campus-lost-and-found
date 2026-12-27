@@ -57,10 +57,10 @@ exports.home = async (req, res) => {
 exports.browse = async (req, res) => {
     try {
         const search = cleanSearch(req.query.search);
-        const status = (req.query.status || '').toString().trim().toLowerCase();
-        const items = await itemModel.search({ search, type: status });
+        const itemType = (req.query.status || '').toString().trim().toLowerCase();
+        const items = await itemModel.search({ search, type: itemType });
 
-        res.render('items', { title: 'Lost and Found Items', items, search, status });
+        res.render('items', { title: 'Lost and Found Items', items, search, status: itemType });
     } catch (error) {
         console.error('Browse items error:', error);
         res.fail(500, 'Unable to load items.');
