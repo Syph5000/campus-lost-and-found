@@ -104,7 +104,8 @@ exports.details = async (req, res) => {
 
 // ----- report -----
 
-exports.reportForm = (req, res) => renderItemForm(res, 200, null);
+exports.reportForm = (req, res) =>
+    renderItemForm(res, 200, null, { item_type: req.query.type });
 
 exports.reportSubmit = async (req, res) => {
     const form = req.body || {};
@@ -121,7 +122,7 @@ exports.reportSubmit = async (req, res) => {
             return renderItemForm(res, 400, errors, form);
         }
 
-        await itemModel.create({
+        const itemId = await itemModel.create({
             userId: req.session.user.id,
             title: values.title,
             description: values.description,
@@ -133,6 +134,7 @@ exports.reportSubmit = async (req, res) => {
         });
 
         flash(req, 'success', 'Your report was submitted. Thank you for helping!');
+        req.session.flash.link = { href: `/items/${itemId}`, text: 'View my post' };
         res.redirect(303, '/my-reports');
     } catch (error) {
         console.error('Report item error:', error);

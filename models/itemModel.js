@@ -92,13 +92,14 @@ async function listByUser(userId) {
 }
 
 async function create({ userId, title, description, category, location, date, type, image }) {
-    await pool.execute(
+    const [result] = await pool.execute(
         `INSERT INTO items
             (user_id, title, description, category, location,
              date_lost_found, item_type, status, image)
          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [userId, title, description, category, location, date, type, type, image]
     );
+    return result.insertId;
 }
 
 // item_type / status are deliberately not editable here

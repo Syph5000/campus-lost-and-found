@@ -92,13 +92,26 @@
                             <p class="detail-note">
                                 Your claim ticket is waiting for an administrator
                                 to verify it.
+                                <a href="/my-reports">Track my claim</a>
                             </p>
                         <% } else { %>
+                            <% if (myClaim && myClaim.status === 'rejected') { %>
+                                <p class="detail-note">
+                                    Your earlier claim was rejected.
+                                    <a href="/my-reports">See your claims</a>
+                                </p>
+                            <% } %>
                             <a href="/claims/new/<%= item.id %>" class="btn btn-primary">
                                 Submit a Claim
                             </a>
                         <% } %>
                     <% } else { %>
+                        <% if (myClaim) { %>
+                            <p class="detail-note">
+                                Your claim is <%= myClaim.status %>.
+                                <a href="/my-reports">See your claims</a>
+                            </p>
+                        <% } %>
                         <p class="detail-note">
                             This item is no longer open for claims.
                         </p>
@@ -127,7 +140,19 @@
                                 <%= formatDate(claim.created_at) %>
                             </p>
 
-                            <p class="claim-message"><%= claim.message %></p>
+                            <div class="claim-compare">
+                                <div>
+                                    <h4>Reported item</h4>
+                                    <p class="claim-message"><%= item.description %></p>
+                                    <p class="claim-meta">
+                                        <%= item.location %> · <%= formatDate(item.date_lost_found) %>
+                                    </p>
+                                </div>
+                                <div>
+                                    <h4>Claimant says</h4>
+                                    <p class="claim-message"><%= claim.message %></p>
+                                </div>
+                            </div>
 
                             <% if (claim.status === 'pending' && isOpen) { %>
                                 <div class="claim-actions">
