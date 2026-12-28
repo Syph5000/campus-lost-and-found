@@ -2110,3 +2110,11 @@ a.admin-stat:hover { border-color: var(--navy); }
 .error-list li {
     margin: 2px 0;
 }
+
+/* Admin review: reported item beside the claim */
+.claim-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 12px;
+    margin-bottom: 12px;
+}

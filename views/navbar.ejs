@@ -13,7 +13,7 @@
         <a href="/items" class="<%= activePage === 'items' ? 'active' : '' %>">Browse Items</a>
 
         <% if (currentUser) { %>
-            <a href="/my-reports" class="<%= activePage === 'my-reports' ? 'active' : '' %>">My Reports</a>
+            <a href="/my-reports" class="<%= activePage === 'my-reports' ? 'active' : '' %>">My Reports &amp; Claims</a>
             <% if (currentUser.role === 'admin') { %>
                 <a href="/admin" class="<%= activePage === 'admin' ? 'active' : '' %>">Admin</a>
             <% } %>
@@ -33,6 +33,9 @@
     <div class="flash-wrap">
         <div class="alert alert-<%= flash.type === 'error' ? 'error' : 'success' %>" role="alert">
             <%= flash.message %>
+            <% if (flash.link) { %>
+                <a href="<%= flash.link.href %>"><%= flash.link.text %></a>
+            <% } %>
         </div>
     </div>
 <% } %>

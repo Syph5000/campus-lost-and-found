@@ -77,7 +77,8 @@ exports.submit = async (req, res) => {
 
         req.session.flash = {
             type: 'success',
-            message: 'Your claim ticket was submitted.'
+            message: 'Your claim ticket was submitted. An administrator will review it.',
+            link: { href: `/items/${item.id}`, text: 'View the item' }
         };
         res.redirect('/my-reports');
     } catch (error) {
