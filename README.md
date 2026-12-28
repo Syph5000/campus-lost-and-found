@@ -3,7 +3,7 @@
 A web system where CSPC students report lost and found belongings, browse and search reports, and submit claim tickets; administrators verify claims and manage reports and users.
 
 **Repository:** https://github.com/Syph5000/campus-lost-and-found
-**Live URL** Pending first verified HTTPS deployment. See the [deployment record](docs/deployment/deployment-record.md).
+**Live URL** https://campus-lost-and-found-eka1.onrender.com (Render Free, TiDB Cloud Starter). See the [deployment record](docs/deployment/deployment-record.md).
 
 ## Who uses it
 

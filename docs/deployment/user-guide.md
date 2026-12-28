@@ -2,6 +2,8 @@
 
 Organised by task. Use only invented data in screenshots (for example "Ana Reyes", "Black umbrella"). Add one screenshot under each task when you finish.
 
+![Live portal with Administrator, Student and public browsing options](../evidence/live-portal.png)
+
 ## For students
 
 ### Sign in for the first time
@@ -12,7 +14,7 @@ You create an account so you can report items and submit claims.
 4. Click **Register**.
 
 Expected: you see "Account created! You can now sign in." Then type your email and password and click **Login**.
-*[screenshot: registration success message]*
+![Registration confirmation](../evidence/smoke-1-register.png)
 
 ### Report a lost or found item
 You tell the campus about something you lost or found.
@@ -23,7 +25,7 @@ You tell the campus about something you lost or found.
 5. Click **Submit Report**.
 
 Expected: "Your report was submitted. Thank you for helping!" and your report appears under **My Reports**.
-*[screenshot: My Reports with the new report]*
+![My Reports showing the Black umbrella found at the Library](../evidence/smoke-3-report.png)
 
 ### Find an item and claim it
 You check whether someone found your belonging and ask to get it back.
@@ -35,7 +37,7 @@ You check whether someone found your belonging and ask to get it back.
 6. Click **Submit Claim**.
 
 Expected: "Your claim ticket was submitted." The claim shows as **pending** under **My Claims**. When an administrator approves it, the same card shows who to contact to collect the item.
-*[screenshot: My Claims showing a pending claim]*
+![Black umbrella claim awaiting administrator review](../evidence/claim-pending.png)
 
 ### Change or close your report
 1. Click **My Reports**, then your report.
@@ -44,6 +46,8 @@ Expected: "Your claim ticket was submitted." The claim shows as **pending** unde
 Expected: a confirmation message; only open reports can be edited.
 
 ## For administrators
+
+![Admin Dashboard with Overview, Reports and Users tabs](../evidence/admin-dashboard.png)
 
 ### Sign in as an administrator
 1. On the first page click **Administrator**, then type your email and password.
@@ -56,7 +60,7 @@ Expected: you land on the dashboard at `/admin` with the totals of users and rep
 3. Click **Approve** or **Reject**.
 
 Expected: "Claim approved." The item becomes **Claimed**, other pending claims on it are rejected, and the claimant sees the contact details.
-*[screenshot: claim list on an item]*
+![Approval confirmation and Claimed badge for the Black umbrella](../evidence/smoke-4-admin.png)
 
 ### Hand over the item and remove a finished report
 1. Open the claimed item and click **Mark as returned** after the handover.

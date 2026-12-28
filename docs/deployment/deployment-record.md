@@ -1,17 +1,17 @@
 # Deployment record
 
-**Preparation only.** PR #42 merged at d566808. Local npm ci and npm test passed 30 tests on Node 24.20.0. No live release verified.
+**Render Free** https://campus-lost-and-found-eka1.onrender.com deployed 27 December 2026 at 22:47:26 PHT (25 seconds). PR #42 merged at d566808. Local npm ci and npm test passed 30 tests on Node 24.20.0. The portal loaded and both [HTTP checks](../evidence/render-http.txt) passed. Workbench connected over TLS and listed claims, items and users. Registration, reporting and claim approval confirmed application database access.
 
 ## Host checks
 
 | Check | Plan and evidence needed |
 | --- | --- |
 | Availability through Week 18 | Confirm free quotas, account eligibility and course end date. |
-| Reachable database | TiDB Cloud Starter with TLS. Verify claim approval and session persistence. |
+| Reachable database | TiDB Cloud Starter with TLS. Claim approval and [session persistence across a Render restart](smoke-test.md#session-evidence) both passed. |
 | Billing | Confirm free tiers at sign-up. Stop before adding paid resources. |
 | Cold start | [Render Free](https://render.com/docs/free) sleeps after 15 idle minutes. Allow about a minute and measure the actual wake time. |
-| Logs | Render service > Logs. Check startup and database connectivity. |
-| HTTPS | Verify the public HTTPS URL and secure login. |
+| Logs | Operator confirmed both Render startup messages, "Server running on port 10000" and "MySQL database connected successfully!" |
+| HTTPS | The public portal and student sign-in worked over HTTPS. |
 | Photos | Local uploads disappear on restart or redeploy. Use text-only reports. |
 
 ## Database setup
@@ -40,6 +40,14 @@ Register a dedicated fictional account. Check the selected schema and identify e
     SELECT ROW_COUNT() AS promoted;
     SELECT id, role FROM users WHERE id = @admin_id;
 
+The [account lookup](../evidence/admin-before.png) returned one matching student, ID 1, before promotion. The [Workbench result](../evidence/admin-after.png) shows one row changed, zero warnings and the admin role for ID 1.
+
+After promotion, the [Admin Dashboard](../evidence/admin-dashboard.png) showed one user and zero reports.
+
 ## Release log
 
-No deployment recorded yet. Record the date and time, operator, deployed main commit, service, public HTTPS URL, changes, schema result, [smoke results](smoke-test.md) and previous successful deploy for [rollback](turnover.md). Keep connection information private.
+27 December 2026, 22:47 PHT. First Render deployment of main at d566808 (PR #42, deployment portability). Syph5000 manages Render and TiDB Cloud. No earlier successful deployment was available for rollback. See the [smoke results](smoke-test.md).
+
+- [TiDB tables in Workbench](../evidence/tidb-tables.png) shows claims, items and users.
+- [Render deployment](../evidence/render-live.png) shows the live status and commit.
+- [Public portal](../evidence/live-portal.png) shows the deployed entry page.

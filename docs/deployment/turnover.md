@@ -1,10 +1,10 @@
 # Campus Lost and Found turnover note
 
-Prepared 27 December 2026 for the team taking over the lab. No live deployment or restore has been verified.
+Prepared 27 December 2026 for the team taking over the lab. https://campus-lost-and-found-eka1.onrender.com is live on Render. Restore remains unverified.
 
 ## Accounts and handover
 
-GitHub repository owner: Syph5000. Render and TiDB owners are pending account creation. No custom domain is planned.
+Syph5000 owns the GitHub repository and manages both Render and TiDB Cloud. No custom domain is planned.
 
 - [Render Hobby](https://render.com/docs/team-members) allows one member. For a free handover, the successor creates a replacement service in their workspace using the [deployment record](deployment-record.md). Arrange fresh credentials, verify the new URL, update the README and Classroom link, then retire the original service after approval. Never share logins.
 - [TiDB Cloud](https://docs.pingcap.com/tidbcloud/manage-user-access/): organization name > Organization Settings > Users > Invite User. Assign the authorized successor the appropriate role. Verify access and ownership before removing any former owner.
@@ -34,6 +34,8 @@ Use a unique dated filename for each run. Verify a restore on a separate empty d
 
 ## Next steps
 
-1. Verify the cloud database and HTTPS deployment.
-2. Run the claim and restart checks with fictional accounts.
-3. Complete a restore rehearsal and the independent clean-clone test.
+The [smoke tests](smoke-test.md) confirmed claim approval and continued access after a Render restart without signing in again.
+
+1. Rotate the exposed database password and session secret, update Render, and verify connectivity.
+2. Confirm backup availability and rehearse recovery in a separate database.
+3. Complete the independent clean-clone test and retain the signed record.
