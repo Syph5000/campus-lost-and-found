@@ -19,14 +19,14 @@
             </div>
 
             <% if (items.length > 0) { %>
-                <div class="item-grid">
+                <div class="report-list">
                     <% items.forEach(item => { %>
-                        <%- include('item-card', { item }) %>
+                        <%- include('report-row', { item }) %>
                     <% }); %>
                 </div>
             <% } else { %>
                 <div class="empty-state">
-                    <div class="empty-icon">📦</div>
+                    <div class="empty-icon"><%- include('icon', { name: 'search' }) %></div>
                     <h3>You have no reports yet</h3>
                     <p>Lost or found something on campus? Report it here.</p>
                     <a href="/report" class="btn btn-primary">Report an Item</a>

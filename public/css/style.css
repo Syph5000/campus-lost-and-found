@@ -8,7 +8,7 @@
     --navy-light: #203e70;
     --blue-soft: #eaf0fa;
     --text-main: #24344f;
-    --text-muted: #78849a;
+    --text-muted: #596b85;
     --page-bg: #f7f9fc;
     --border-color: #e8edf4;
 }
@@ -24,7 +24,7 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, sans-serif;
     color: var(--text-main);
     background: var(--page-bg);
     line-height: 1.6;
@@ -45,16 +45,16 @@ a {
 
 .btn-primary {
     color: white;
-    background: #6f42c1;
+    background: var(--navy);
 }
 
 .btn-primary:hover {
-    background: #58339e;
+    background: var(--navy-light);
 }
 
 .btn-secondary {
-    color: #6f42c1;
-    border: 1px solid #6f42c1;
+    color: var(--navy);
+    border: 1px solid var(--navy);
     background: white;
 }
 
@@ -265,11 +265,8 @@ body > main > .hero {
     padding: 60px 8%;
     overflow: hidden;
     background:
-        linear-gradient(
-            rgba(8, 27, 59, 0.79),
-            rgba(8, 27, 59, 0.79)
-        ),
-        url("/images/cspc-campus.jpg") center 50% / cover no-repeat;
+        linear-gradient(100deg, #041936f5, #092650cb 48%, #09265055),
+        url("/images/cspc-campus.JPG") center 50% / cover no-repeat;
 }
 
 body > main > .hero .hero-overlay {
@@ -280,9 +277,7 @@ body > main > .hero .hero-content {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 850px;
-    margin: 0 auto;
-    text-align: center;
+    text-align: left;
 }
 
 body > main > .hero .eyebrow {
@@ -300,12 +295,13 @@ body > main > .hero h1 {
 }
 
 body > main > .hero h1 span {
-    color: #dce7ff;
+    font: italic 1em Georgia, serif;
+    color: #ffda84;
 }
 
 body > main > .hero .hero-description {
     max-width: 570px;
-    margin: 0 auto 28px;
+    margin: 0 0 28px;
     color: #f0f4ff;
     font-size: 15px;
     line-height: 1.8;
@@ -316,7 +312,7 @@ body > main > .hero .hero-search {
     width: 100%;
     max-width: 630px;
     gap: 10px;
-    margin: 0 auto 16px;
+    margin: 0 0 16px;
 }
 
 body > main > .hero .hero-search input {
@@ -330,7 +326,7 @@ body > main > .hero .hero-search input {
     outline: none;
     background: #ffffff;
     color: var(--text-main);
-    font-family: Arial, sans-serif;
+    font-family: "Segoe UI", system-ui, sans-serif;
     font-size: 14px;
 }
 
@@ -345,21 +341,21 @@ body > main > .hero .hero-search button {
     padding: 0 24px;
     border: none;
     border-radius: 11px;
-    background: var(--navy);
-    color: #ffffff;
-    font-family: Arial, sans-serif;
+    background: #ffda84;
+    color: var(--navy-dark);
+    font-family: "Segoe UI", system-ui, sans-serif;
     font-size: 14px;
     font-weight: 700;
     cursor: pointer;
 }
 
 body > main > .hero .hero-search button:hover {
-    background: #34568d;
+    background: #ffca54;
 }
 
 body > main > .hero .hero-actions {
     display: flex;
-    justify-content: center;
+    justify-content: flex-start;
     flex-wrap: wrap;
     gap: 10px;
 }
@@ -433,7 +429,7 @@ body > main > .statistics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     width: 100%;
-    min-height: 140px;
+    min-height: 100px;
     padding: 25px 8%;
     margin: 0;
     background: #ffffff;
@@ -805,7 +801,7 @@ footer,
     padding: 35px 25px;
     background: white;
     border-radius: 24px;
-    box-shadow: 0 20px 60px #6f42c11a;
+    box-shadow: 0 20px 60px var(--navy)1a;
     text-align: center;
 }
 
@@ -855,7 +851,7 @@ footer,
 }
 
 .status {
-    color: #6f42c1;
+    color: var(--navy);
     background: #f4edff;
     padding: 5px 8px;
     border-radius: 6px;
@@ -907,437 +903,6 @@ footer,
     .hero-buttons .btn {
         width: 100%;
         text-align: center;
-    }
-}
-
-/* =====================================
-   CSPC LOGIN / REGISTER PAGE
-===================================== */
-
-.cspc-login-page {
-    min-height: 100vh;
-    margin: 0;
-    color: #18345f;
-    background: #f5f7fb;
-    font-family: Arial, Helvetica, sans-serif;
-    overflow-x: hidden;
-}
-
-/* Full-screen campus background */
-
-.cspc-login-page .login-layout {
-    position: relative;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    min-height: 100vh;
-    isolation: isolate;
-}
-
-.cspc-login-page .login-layout::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -2;
-    background-image: url("/images/campus.jpg");
-    background-size: cover;
-    background-position: center 55%;
-    background-repeat: no-repeat;
-}
-
-.cspc-login-page .login-layout::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background: linear-gradient(
-        90deg,
-        rgba(10, 40, 82, 0.72) 0%,
-        rgba(18, 55, 103, 0.57) 35%,
-        rgba(220, 231, 247, 0.58) 60%,
-        rgba(255, 255, 255, 0.96) 78%,
-        #ffffff 100%
-    );
-}
-
-/* Centered logo and heading */
-
-.cspc-login-page .cspc-header {
-    position: absolute;
-    z-index: 5;
-    top: 30px;
-    left: 0;
-    width: 100%;
-    padding: 0 20px;
-    display: flex;
-    justify-content: center;
-    text-align: center;
-    background: transparent;
-    border: none;
-}
-
-.cspc-login-page .cspc-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0;
-    color: #102d5b;
-    text-decoration: none;
-}
-
-.cspc-login-page .cspc-brand img {
-    display: block;
-    width: 76px;
-    height: 76px;
-    margin-bottom: 4px;
-    object-fit: contain;
-}
-
-.cspc-login-page .cspc-brand h1 {
-    margin: 0;
-    color: #102d5b;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(21px, 2.2vw, 34px);
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-.cspc-login-page .cspc-brand p {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 14px;
-    margin-top: 3px;
-    color: #174c9d;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: clamp(21px, 2.2vw, 34px);
-    font-weight: 700;
-    line-height: 1.15;
-}
-
-.cspc-login-page .cspc-brand p span {
-    width: 70px;
-    height: 1px;
-    background: #6686b9;
-}
-
-/* Welcome section */
-
-.cspc-login-page .campus-panel {
-    display: flex;
-    align-items: center;
-    min-width: 0;
-    background: transparent;
-    color: #ffffff;
-}
-
-.cspc-login-page .campus-overlay {
-    width: 100%;
-    padding: 210px 7% 50px 8%;
-}
-
-.cspc-login-page .welcome-label {
-    margin-bottom: 17px;
-    color: #e3edff;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.cspc-login-page .campus-overlay h2 {
-    max-width: 650px;
-    margin: 0 0 16px;
-    color: #ffffff;
-    font-size: clamp(28px, 2.65vw, 43px);
-    line-height: 1.25;
-    letter-spacing: -0.8px;
-}
-
-.cspc-login-page .campus-description {
-    max-width: 480px;
-    margin-bottom: 27px;
-    color: #e0eaff;
-    font-size: 15px;
-    line-height: 1.75;
-}
-
-.cspc-login-page .campus-benefits {
-    display: grid;
-    gap: 14px;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.cspc-login-page .campus-benefits li {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #ffffff;
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-.cspc-login-page .check-icon {
-    display: inline-grid;
-    place-items: center;
-    flex-shrink: 0;
-    width: 24px;
-    height: 24px;
-    border-radius: 50%;
-    background: #c5e2ff;
-    color: #16477f;
-    font-weight: 800;
-}
-
-/* Login form on the right */
-
-.cspc-login-page .login-panel {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 0;
-    padding: 200px 8% 45px 4%;
-    background: transparent;
-}
-
-.cspc-login-page .auth-card {
-    width: 100%;
-    max-width: 510px;
-    padding: 36px 38px;
-    border: 1px solid rgba(255, 255, 255, 0.9);
-    border-radius: 21px;
-    background: rgba(255, 255, 255, 0.94);
-    box-shadow: 0 15px 45px rgba(24, 48, 80, 0.15);
-}
-
-.cspc-login-page .auth-card h2 {
-    margin: 0 0 5px;
-    color: #102f60;
-    font-size: 30px;
-    line-height: 1.3;
-}
-
-.cspc-login-page .auth-subtitle {
-    margin-bottom: 27px;
-    color: #78869e;
-    font-size: 14px;
-}
-
-.cspc-login-page .form-group {
-    margin-bottom: 20px;
-}
-
-.cspc-login-page .form-group label {
-    display: block;
-    margin-bottom: 9px;
-    color: #394e70;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.2px;
-}
-
-.cspc-login-page .form-group input {
-    display: block;
-    width: 100%;
-    height: 52px;
-    padding: 0 14px;
-    border: 1px solid #d7dfeb;
-    border-radius: 10px;
-    outline: none;
-    background: #ffffff;
-    color: #203b63;
-    font-size: 14px;
-}
-
-.cspc-login-page .form-group input::placeholder {
-    color: #9aa7bb;
-}
-
-.cspc-login-page .form-group input:focus {
-    border-color: #315b93;
-    box-shadow: 0 0 0 3px rgba(49, 91, 147, 0.1);
-}
-
-.cspc-login-page .auth-button {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 13px;
-    width: 100%;
-    height: 53px;
-    margin-top: 4px;
-    border: none;
-    border-radius: 9px;
-    background: #102f65;
-    color: #ffffff;
-    font-size: 15px;
-    font-weight: 700;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-.cspc-login-page .auth-button:hover {
-    background: #0a224c;
-}
-
-.cspc-login-page .auth-button span {
-    font-size: 20px;
-}
-
-.cspc-login-page .auth-divider {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    margin: 27px 0;
-    color: #8290a8;
-    font-size: 12px;
-}
-
-.cspc-login-page .auth-divider::before,
-.cspc-login-page .auth-divider::after {
-    content: "";
-    flex: 1;
-    height: 1px;
-    background: #e9edf3;
-}
-
-.cspc-login-page .auth-register {
-    margin: 0;
-    color: #77849b;
-    font-size: 12px;
-    line-height: 1.8;
-    text-align: center;
-}
-
-.cspc-login-page .auth-register a {
-    color: #10499d;
-    font-weight: 700;
-    text-decoration: none;
-}
-
-.cspc-login-page .auth-register a:hover {
-    text-decoration: underline;
-}
-
-/* Registration page adjustments */
-
-.cspc-login-page .register-card {
-    padding: 28px 34px;
-}
-
-.cspc-login-page .register-card .auth-subtitle {
-    margin-bottom: 20px;
-}
-
-.cspc-login-page .register-card .form-group {
-    margin-bottom: 14px;
-}
-
-.cspc-login-page .register-card .form-group input {
-    height: 44px;
-}
-
-.cspc-login-page .register-card .auth-divider {
-    margin: 18px 0;
-}
-
-@media (min-width: 701px) {
-    .cspc-login-page:has(.register-card) .campus-overlay {
-        padding-top: 230px;
-    }
-
-    .cspc-login-page:has(.register-card) .login-panel {
-        padding-top: 150px;
-        padding-bottom: 30px;
-    }
-}
-
-/* Laptop and tablet */
-
-@media (max-width: 1000px) {
-    .cspc-login-page .campus-overlay {
-        padding-left: 6%;
-        padding-right: 5%;
-    }
-
-    .cspc-login-page .login-panel {
-        padding-left: 3%;
-        padding-right: 5%;
-    }
-
-    .cspc-login-page .auth-card {
-        padding: 30px 25px;
-    }
-
-    .cspc-login-page .cspc-brand p span {
-        width: 40px;
-    }
-}
-
-/* Mobile */
-
-@media (max-width: 700px) {
-    .cspc-login-page .login-layout {
-        grid-template-columns: 1fr;
-    }
-
-    .cspc-login-page .login-layout::before {
-        background-position: center;
-    }
-
-    .cspc-login-page .login-layout::after {
-        background: linear-gradient(
-            180deg,
-            rgba(239, 245, 255, 0.85) 0%,
-            rgba(10, 39, 79, 0.68) 30%,
-            rgba(10, 35, 74, 0.88) 53%,
-            rgba(247, 249, 253, 0.98) 53%,
-            #f7f9fd 100%
-        );
-    }
-
-    .cspc-login-page .cspc-header {
-        top: 18px;
-    }
-
-    .cspc-login-page .cspc-brand img {
-        width: 55px;
-        height: 55px;
-    }
-
-    .cspc-login-page .cspc-brand h1 {
-        font-size: 19px;
-    }
-
-    .cspc-login-page .cspc-brand p {
-        font-size: 21px;
-    }
-
-    .cspc-login-page .campus-panel {
-        align-items: flex-start;
-        min-height: 480px;
-    }
-
-    .cspc-login-page .campus-overlay {
-        padding: 190px 7% 40px;
-    }
-
-    .cspc-login-page .campus-overlay h2 {
-        font-size: 30px;
-    }
-
-    .cspc-login-page .login-panel {
-        padding: 35px 6% 45px;
-    }
-
-    .cspc-login-page .auth-card {
-        max-width: 480px;
-        padding: 30px 24px;
-    }
-
-    .cspc-login-page .register-card {
-        padding: 25px 22px;
     }
 }
 
@@ -1999,80 +1564,105 @@ button.btn {
    PORTAL (first page: choose a login)
 ===================================== */
 
-.portal-page {
+.welcome {
+    display: grid;
+    grid-template-columns: 57% 43%;
     min-height: 100vh;
+    min-height: 100svh;
+    background: white;
+    color: var(--navy);
+}
+.welcome-photo {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 3rem;
+    padding: 6vh 5vw 10vh;
+    color: white;
+    background: linear-gradient(180deg, #061e43ba, #081c4110 35%, #051936ed 96%),
+                url("/images/cspc-campus.JPG") center / cover;
+}
+.college {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: bold 19px/1.15 Georgia, serif;
+    text-shadow: 0 1px 6px #001634;
+}
+.campus-label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+}
+.campus-label::before {
+    content: "";
+    width: 36px;
+    height: 2px;
+    background: #ffcf65;
+}
+.welcome h1 {
+    font: 600 7vw/1.1 Georgia, serif;
+    letter-spacing: -.06em;
+    margin: 12px 0 16px;
+}
+.welcome em { font-weight: 400; color: #ffda84; }
+.welcome-photo p:last-child { font-size: clamp(16px, 1.35vw, 21px); }
+.welcome-access { display: grid; place-items: center; padding: 48px 5vw; }
+.welcome-access > div { width: min(100%, 390px); }
+.welcome h2 { font-size: clamp(28px, 2.7vw, 40px); letter-spacing: -.045em; line-height: 1.2; }
+.welcome-access p { margin-top: 10px; color: var(--text-muted); }
+.welcome nav { display: grid; gap: 12px; margin: 32px 0; }
+.welcome nav a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 22px;
+    border: 1px solid #bac8db;
+    border-radius: 10px;
+    font-weight: 600;
+}
+.welcome nav span { font-size: 22px; line-height: 1.5; }
+.welcome nav a:first-child { background: var(--navy); border-color: var(--navy); color: white; }
+.welcome nav a:hover { background: #214c87; color: white; }
+.guest-link {
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--page-bg);
-    padding: 24px;
+    gap: 10px;
+    padding: 24px 0 6px;
+    border-top: 1px solid var(--border-color);
+    font-weight: 600;
+    color: #245592;
+}
+.guest-link:hover { text-decoration: underline; }
+@media (max-width: 760px) {
+    .welcome { grid-template-columns: 1fr; grid-template-rows: minmax(40svh, auto) 1fr; }
+    .welcome-photo { padding: 24px 7vw 32px; }
+    .welcome h1 { font-size: 12vw; margin: 8px 0; }
+    .college { font-size: 16px; }
+    .college img { width: 46px; height: 46px; }
+    .welcome-access { padding: 32px 7vw; }
+    .welcome nav { margin: 22px 0; }
 }
 
-.portal-card {
-    width: 100%;
-    max-width: 380px;
-    text-align: center;
+.line-icon { vertical-align: middle; flex-shrink: 0; }
+.empty-icon .line-icon, .item-placeholder .line-icon {
+    width: 34px;
+    height: 34px;
+    color: #587296;
+    stroke-width: 1.4;
 }
-
-.portal-logo {
-    width: 110px;
-    height: auto;
-    margin-bottom: 12px;
-}
-
-.portal-card h1 {
-    font-size: 19px;
-    color: #222222;
-    line-height: 1.3;
-}
-
-.portal-card h2 {
-    font-size: 15px;
-    color: #222222;
-    margin-top: 2px;
-}
-
-.portal-system {
-    margin: 6px 0 20px;
-    color: var(--text-muted);
-    font-size: 11px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-}
-
-.portal-buttons {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-}
-
-.portal-button {
-    display: block;
-    padding: 13px 20px;
-    border-radius: 999px;
-    background: #00008b;
-    color: #ffffff;
-    font-size: 17px;
-    font-weight: 700;
-    transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.portal-button:hover {
-    background: var(--navy-light);
-    transform: translateY(-1px);
-}
-
-.portal-guest {
-    margin-top: 20px;
-    font-size: 13px;
-    color: var(--text-muted);
-}
-
-.portal-guest a {
-    color: var(--navy);
-    font-weight: 700;
-}
-
+.item-location .line-icon { width: 15px; height: 15px; margin-right: 3px; }
+.item-placeholder small { display: block; color: #526583; }
+.item-meta, .item-location { font-size: 13px; }
+.item-info h3 { font-size: 17px; }
+.status-badge.found { color: #12623e; }
+.status-badge.lost { color: #a32a42; }
+a:focus-visible, button:focus-visible { outline: 3px solid #da9216; outline-offset: 3px; }
 
 /* Admin: claim-ticket filter tabs and clickable stat cards */
 .admin-filter-tabs {
@@ -2117,4 +1707,116 @@ a.admin-stat:hover { border-color: var(--navy); }
     grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
     gap: 12px;
     margin-bottom: 12px;
+}
+/* Campus entrance and account forms */
+.welcome { padding: 16px; background: #fcfcfa; }
+.welcome-photo { border-radius: 18px; background-color: var(--navy); }
+.college { width: fit-content; }
+.welcome h1 { letter-spacing: -.045em; }
+.welcome h2 { font-weight: 650; }
+.welcome-access { padding: 32px 4vw; }
+.welcome-access > div { max-width: 100%; }
+.auth-card form { margin: 22px 0; }
+.form-group { margin-bottom: 14px; }
+.form-group label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: 600; }
+.form-group input, .auth-button {
+    width: 100%;
+    border: 1px solid #bcc8d6;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font: inherit;
+    line-height: 1.35;
+    color: var(--navy);
+}
+.form-group input:focus { outline: 3px solid #d7e6fa; border-color: #315887; }
+.auth-button {
+    display: flex;
+    justify-content: space-between;
+    background: var(--navy);
+    color: white;
+    padding: 14px 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.auth-button:hover { background: var(--navy-light); }
+.auth-card .auth-register { font-size: 14px; }
+.auth-register a { color: #174c88; font-weight: 600; }
+.auth-register a:hover { text-decoration: underline; }
+
+/* Report directory */
+body:has(.directory) { display: flex; flex-direction: column; min-height: 100svh; background: white; }
+.directory { flex: 1; background: white; }
+.directory-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.directory h1, .report-page .section-heading h2 {
+    font-size: clamp(32px, 3.5vw, 52px);
+    letter-spacing: -.045em;
+    line-height: 1.1;
+    color: var(--navy);
+}
+.directory .search-form { max-width: min(48%, 550px); }
+.directory .search-form input { background: #f6f8fb; border-color: #d6dfea; border-radius: 8px; }
+.directory .search-form button { border-radius: 8px; }
+.directory .filter-chips { gap: 24px; margin: 32px 0 16px; border-bottom: 1px solid #dae2eb; }
+.directory .chip {
+    background: transparent;
+    color: var(--text-muted);
+    border: 0;
+    border-radius: 0;
+    border-bottom: 3px solid transparent;
+    padding: 12px 0;
+    font-size: 15px;
+}
+.directory .chip.active, .directory .chip:hover { color: var(--navy); border-color: #e2a22c; }
+.directory .results-note { margin: 0 0 12px; overflow-wrap: anywhere; }
+.report-row {
+    display: grid;
+    grid-template-columns: 2fr 1.4fr 1fr 100px;
+    gap: 8px 20px;
+    padding: 20px;
+    align-items: center;
+    border-bottom: 1px solid #dfe5ed;
+    color: var(--text-muted);
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+.report-row:first-child { border-top: 1px solid #dfe5ed; }
+.report-row:hover { background: #f4f7fb; }
+.report-name, .report-place { display: flex; align-items: center; gap: 10px; }
+.report-name img { width: 68px; height: 60px; object-fit: cover; border-radius: 6px; }
+.report-name strong { display: block; color: var(--navy); font-size: 19px; }
+.report-name small, .report-pending { font-size: 13px; }
+.report-row .status-badge { position: static; justify-self: end; font-size: 13px; }
+.report-pending { grid-column: 1 / -1; color: #80500a; }
+.report-page { display: grid; grid-template-columns: 1fr 1.65fr; align-items: start; gap: 5vw; }
+.report-page .form-card { margin: 0; width: 100%; }
+.report-page .field :is(input, select, textarea) { font-size: 16px; border-color: #c6d1df; }
+.report-page .field input[type=file]::file-selector-button {
+    padding: 10px 14px;
+    background: var(--blue-soft);
+    color: var(--navy);
+    border: none;
+    border-radius: 6px;
+    margin-right: 10px;
+    cursor: pointer;
+}
+@media (max-width: 900px) {
+    .directory-head { display: grid; grid-template-columns: 1fr; }
+    .directory .search-form { max-width: none; }
+    .report-page { display: block; }
+    .report-page > * { max-width: 650px; margin-inline: auto; }
+    .report-page .form-card { margin-inline: auto; }
+}
+@media (max-width: 760px) {
+    .welcome { padding: 0; }
+    .welcome-photo { border-radius: 0 0 16px 16px; }
+    .welcome-access { padding: 30px 7vw; }
+    .cspc-login-page .welcome { grid-template-rows: auto 1fr; }
+    .cspc-login-page .welcome-photo { padding: 16px 7vw; background-position: center 42%; }
+    .cspc-login-page .welcome-photo > div { display: none; }
+    .directory .filter-chips { gap: 16px; margin-top: 16px; }
+    .directory .chip { font-size: 14px; }
+    .report-row { grid-template-columns: 1fr auto; padding: 16px 0; font-size: 13px; }
+    .report-row .status-badge { grid-column: 2; grid-row: 1; }
+    .report-place { gap: 4px; }
+    .report-page .form-card { padding: 18px; }
 }

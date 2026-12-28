@@ -1,0 +1,110 @@
+﻿/* The campus photograph is shared across the whole entrance. */
+.welcome {
+    padding: 0;
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    grid-template-columns: minmax(0, 1fr) clamp(430px, 45vw, 710px);
+    background: #112f51;
+}
+.welcome::before {
+    content: "";
+    position: absolute;
+    inset: -12px;
+    z-index: -1;
+    background:
+        linear-gradient(180deg, #041a39a8, transparent 36%, #061b38de 97%),
+        linear-gradient(90deg, #06234a44, transparent 70%),
+        url("/images/cspc-campus.JPG") center / cover;
+}
+.welcome-photo { background: none; padding: 6vh 0 10vh 6vw; }
+.welcome h1 { font-size: min(7vw, 116px); }
+.welcome-access { padding: 32px 5vw 32px 2vw; }
+.welcome-access > div {
+    width: min(100%, 470px);
+    padding: clamp(26px, 3.2vw, 50px);
+    border-radius: 32px;
+    border: 1px solid #ffffffa6;
+    background: #f3f7fb;
+    box-shadow: inset 1px 1px 1px #fff, inset -1px -1px 2px #ffffff80,
+                0 24px 70px #00152e40;
+}
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .welcome-access > div {
+        -webkit-backdrop-filter: blur(18px) saturate(150%);
+        backdrop-filter: blur(18px) saturate(150%);
+        background:
+            radial-gradient(340px circle at var(--light-x, 10%) var(--light-y, 0%), #ffffff55, transparent),
+            linear-gradient(135deg, #ffffffb0, #e4f2ff99 65%, #ffffffad);
+    }
+    .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 8;
+        background: #ffffffe0;
+        -webkit-backdrop-filter: blur(20px) saturate(150%);
+        backdrop-filter: blur(20px) saturate(150%);
+    }
+    body > main > .hero .hero-chip {
+        -webkit-backdrop-filter: blur(14px);
+        backdrop-filter: blur(14px);
+        background: #0b244950;
+        border-radius: 24px;
+    }
+}
+.welcome h2 { font-size: clamp(27px, 2.5vw, 38px); }
+.welcome-access p, .auth-card .auth-register { color: #172e49; }
+.welcome nav a, .auth-button, .form-group input {
+    background: #ffffff91;
+    border: 1px solid #ffffffbf;
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 #ffffff99, 0 3px 9px #07203c0d;
+}
+.form-group input { border-radius: 11px; background: #ffffff99; }
+.form-group input:focus { background: #ffffffdf; }
+.form-group input::placeholder { color: #41546c; }
+.welcome nav a:first-child, .auth-button {
+    color: white;
+    border-color: #153e6c;
+    background: linear-gradient(165deg, #214e82, #0b2850);
+    box-shadow: inset 0 1px 1px #ffffff55, 0 5px 14px #0f32502b;
+}
+.welcome nav a:hover, .auth-button:hover { background: #17477d; color: white; }
+.guest-link { border-color: #183d642b; color: #102f56; }
+.welcome-access .register-card { padding-block: 26px; }
+.welcome-access .auth-register a { color: #0b315d; text-decoration: underline; text-underline-offset: 3px; }
+.welcome-access .login-error { color: #8b1733; }
+.welcome-access .login-success { color: #145638; }
+.directory .search-form:focus-within input { border-color: #477ab1; }
+.directory[aria-busy=true] .results-note { opacity: .65; }
+@media (max-width: 840px) {
+    .welcome { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+    .welcome-photo { padding: 28px 6vw; gap: clamp(64px, 13svh, 140px); }
+    .welcome::before {
+        background:
+            linear-gradient(#051b3b99, #071e3c55 18%, #051c3fd4 47%, #09213ea1),
+            url("/images/cspc-campus.JPG") center top / cover;
+    }
+    .welcome h1 { font-size: min(12vw, 72px); }
+    .welcome-access { padding: 0 5vw 28px; align-items: start; }
+    .welcome-access > div { padding: 26px 6vw; border-radius: 24px; }
+    .cspc-login-page .welcome-photo > div { display: none; }
+    .cspc-login-page .welcome-photo { padding: 22px 6vw; }
+    .welcome nav { margin: 22px 0; }
+    .navbar { position: static; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .welcome::before { transform: translate(var(--dx, 0px), var(--dy, 0px)); transition: transform .45s ease-out; }
+    .welcome-access > div { animation: settle .48s ease-out; }
+    .welcome nav span, .auth-button span { transition: transform .22s ease-out; }
+    .welcome nav a:hover span, .auth-button:hover span { transform: translateX(5px); }
+    .welcome nav a:active, .auth-button:active { transform: scale(.985); }
+    .report-list, .directory .empty-state { animation: settle .22s ease-out; }
+}
+@keyframes settle {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-transparency: reduce) {
+    .welcome-access > div, .navbar { background: #f4f8fc; }
+}

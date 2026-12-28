@@ -1,0 +1,15 @@
+<% const badge = itemBadge(item); %>
+<a class="report-row" href="/items/<%= item.id %>">
+    <div class="report-name">
+        <% if (item.image) { %>
+            <img src="/<%= String(item.image).replace(/^\/+/, '') %>" alt="" loading="lazy">
+        <% } %>
+        <div><strong><%= item.title %></strong><small><%= item.category %></small></div>
+    </div>
+    <span class="report-place"><%- include('icon', { name: 'pin' }) %> <%= item.location %></span>
+    <time><%= formatDate(item.created_at) %></time>
+    <span class="status-badge <%= badge.cls %>"><%= badge.label %></span>
+    <% if (item.pending_claims > 0) { %>
+        <small class="report-pending"><%= item.pending_claims %> pending claim<%= item.pending_claims > 1 ? 's' : '' %></small>
+    <% } %>
+</a>
