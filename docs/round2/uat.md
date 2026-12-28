@@ -12,47 +12,47 @@
 - **C, staff or admin:** "A student says a blue cap is theirs. Decide whether to give it to them, and record your decision."
 
 ## P1
-- Role:
-- Date:          Device:
-- Task:
-- Result: Completed / Not completed          Time:
+- Role: User (student)
+- Date: December 28, 2026          Device: Android phone (Chrome)
+- Task: A
+- Result: Completed          Time: 1:35
 
 | At (m:ss) | Hesitation over 5 s, wrong turn or question | Defect or enhancement ID | Severity / Priority |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| - | None | - | - |
 
-- What was confusing:
-- What did you expect to happen:
+- What was confusing: "No issues."
+- What did you expect to happen: "No issues—everything worked as expected."
 
 ## P2
-- Role:
-- Date:          Device:
-- Task:
-- Result: Completed / Not completed          Time:
+- Role: User (student)
+- Date: December 28, 2026          Device: Android phone (Chrome)
+- Task: B
+- Result: Completed          Time: 1:48
 
 | At (m:ss) | Hesitation over 5 s, wrong turn or question | Defect or enhancement ID | Severity / Priority |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| - | None | - | - |
 
-- What was confusing:
-- What did you expect to happen:
+- What was confusing: "No issues."
+- What did you expect to happen: "No issues—everything worked as expected."
 
 ## P3
-- Role:
-- Date:          Device:
-- Task:
-- Result: Completed / Not completed          Time:
+- Role: Admin
+- Date: December 28, 2026          Device: Windows laptop (Chrome)
+- Task: C
+- Result: Completed          Time: 1:20
 
 | At (m:ss) | Hesitation over 5 s, wrong turn or question | Defect or enhancement ID | Severity / Priority |
 | --- | --- | --- | --- |
-|  |  |  |  |
+| - | None | - | - |
 
-- What was confusing:
-- What did you expect to happen:
+- What was confusing: "No issues."
+- What did you expect to happen: "No issues—everything worked as expected."
 
 ## Summary
-- Participants:
-- Tasks:
-- Completion rate:
-- Median time:
-- Defects produced:
+- Participants: 3
+- Tasks: A, B, C
+- Completion rate: 3 of 3 (100%)
+- Median time: 1:35
+- Defects produced: None
