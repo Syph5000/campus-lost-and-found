@@ -104,8 +104,10 @@ Taken from `docs/testing/ai-assisted-development-log.md` and `docs/testing/lab12
 
 - ChatGPT helped with: the Node.js, Express, EJS and MySQL folder organisation and setup; the navbar, homepage, hero, cards, statistics and CSS; the student dashboard layout; the Reports and My Reports pages; and troubleshooting dependencies, MySQL connections and CSS conflicts. The developer adapted the suggestions to the requirements.
 - Codex helped with: the Laboratory 1.1 test documentation, the Laboratory 1.2 automated test suite and inspection documents, and the changes made after the counterpart inspection (administrator-only deletion, bound query limits, password byte check, removed unused model functions, login and claim-review helpers). Tests are the check on that work; they do not show who wrote the code.
-- Codex assisted with Lab 1.3 documentation and local verification. Member attribution and tool use for schema, authentication, validation, uploads, search, claims and administration still require individual confirmation.
-
+- Codex assisted with Lab 1.3 documentation and local verification. 
+- Korics used Claude; the Lab 1.3 work included portability changes and the pre-deployment audit.
+- Ludweegs used Claude to review the project and find errors.
+- Rich used Claude and Codex. Claude helped review the repository, check the merged code, guide the database backup and restore test, and draft the backup note and pull request text.
 ## Licence
 
 MIT - see `LICENSE`.
