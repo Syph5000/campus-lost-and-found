@@ -59,7 +59,7 @@
             <p class="hint">Showing up to 200 reports. A report can be deleted only after it is claimed or returned.</p>
         <% } else { %>
             <div class="empty-state">
-                <div class="empty-icon">📦</div>
+                <div class="empty-icon"><%- include('../icon', { name: 'search' }) %></div>
                 <h3>No reports match</h3>
             </div>
         <% } %>

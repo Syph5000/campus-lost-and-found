@@ -1,88 +1,44 @@
 <%- include('header', { title: 'Home' }) %>
 <%- include('navbar', { active: 'home' }) %>
 
-    <main>
-        <!-- Hero -->
-        <section class="hero">
-            <div class="hero-overlay"></div>
-
-            <div class="hero-content">
-                <p class="eyebrow">CAMARINES SUR POLYTECHNIC COLLEGES</p>
-
-                <h1>
-                    Lost something?<br>
-                    <span>We'll help you find it.</span>
-                </h1>
-
-                <p class="hero-description">
-                    Report lost or found items and reconnect with
-                    your campus community and their belongings.
-                </p>
-
-                <form action="/items" method="GET" class="hero-search">
-                    <input
-                        type="search"
-                        name="search"
-                        placeholder="Search for items..."
-                        aria-label="Search for items"
-                    >
+    <main class="campus-home">
+        <section class="home-intro">
+            <div>
+                <p class="campus-label">CSPC · Nabua</p>
+                <h1>Lost something?<br><em>Let’s find it.</em></h1>
+            </div>
+            <div class="home-search">
+                <form action="/items" method="GET" role="search">
+                    <%- include('icon', { name: 'search' }) %>
+                    <input type="search" name="search" placeholder="Item or location" aria-label="Search by item or location">
                     <button type="submit">Search</button>
                 </form>
-
-                <div class="hero-actions">
-                    <a href="/report?type=lost" class="hero-chip">
-                        I Lost Something
-                    </a>
-                    <a href="/report?type=found" class="hero-chip">
-                        I Found Something
-                    </a>
+                <div class="quick-links">
+                    <a href="/report?type=lost">I lost something <span aria-hidden="true">↗</span></a>
+                    <a href="/report?type=found">I found something <span aria-hidden="true">↗</span></a>
                 </div>
             </div>
         </section>
 
-        <!-- Statistics -->
-        <section class="statistics">
-            <div class="stat-item">
-                <strong><%= stats.total %></strong>
-                <span>Total Items</span>
-            </div>
-
-            <div class="stat-item">
-                <strong><%= stats.lost %></strong>
-                <span>Lost Items</span>
-            </div>
-
-            <div class="stat-item">
-                <strong><%= stats.found %></strong>
-                <span>Found Items</span>
-            </div>
-        </section>
-
-        <!-- Recent Items -->
         <section class="recent-section">
+            <nav class="home-counts" aria-label="Browse by report type">
+                <a href="/items"><strong><%= stats.total %></strong> All reports</a>
+                <a href="/items?status=lost"><strong><%= stats.lost %></strong> Lost items</a>
+                <a href="/items?status=found"><strong><%= stats.found %></strong> Found items</a>
+            </nav>
             <div class="section-heading">
-                <div>
-                    <p class="section-eyebrow">CAMPUS COMMUNITY</p>
-                    <h2>Recent Items</h2>
-                    <p class="section-description">
-                        Recently reported belongings from our campus.
-                    </p>
-                </div>
-
-                <a href="/items" class="view-all">
-                    View All <span>→</span>
-                </a>
+                <h2>Recent Items</h2>
+                <a href="/items" class="view-all">View all <span aria-hidden="true">→</span></a>
             </div>
-
             <% if (items.length > 0) { %>
-                <div class="item-grid">
+                <div class="report-list">
                     <% items.forEach(item => { %>
-                        <%- include('item-card', { item }) %>
+                        <%- include('report-row', { item }) %>
                     <% }); %>
                 </div>
             <% } else { %>
                 <div class="empty-state">
-                    <div class="empty-icon">📦</div>
+                    <div class="empty-icon"><%- include('icon', { name: 'search' }) %></div>
                     <h3>No reported items yet</h3>
                     <p>When someone reports a lost or found item, it will appear here.</p>
                     <a href="/report" class="btn btn-primary">Report an Item</a>

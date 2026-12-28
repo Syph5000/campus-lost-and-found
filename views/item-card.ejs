@@ -8,7 +8,7 @@
             >
         <% } else { %>
             <div class="item-placeholder">
-                <span>📦</span>
+                <%- include('icon', { name: 'photo' }) %>
                 <small>No image available</small>
             </div>
         <% } %>
@@ -20,7 +20,7 @@
         <h3><a href="/items/<%= item.id %>"><%= item.title %></a></h3>
 
         <p class="item-location">
-            <span>⌖</span>
+            <%- include('icon', { name: 'pin' }) %>
             <%= item.location %>
         </p>
 

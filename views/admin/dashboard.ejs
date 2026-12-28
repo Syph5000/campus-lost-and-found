@@ -1,23 +1,20 @@
 <%- include('../header', { title }) %>
 <%- include('../navbar', { active: 'admin' }) %>
 
-    <main class="recent-section">
-        <div class="section-heading">
-            <div>
-                <p class="section-eyebrow">ADMINISTRATION</p>
-                <h2>Admin Dashboard</h2>
-                <p class="section-description">An overview of everything on the system.</p>
-            </div>
-        </div>
-
+    <main class="admin-home">
+        <header class="dashboard-title">
+            <p class="campus-label">Administration</p>
+            <h1>Campus <em>overview</em></h1>
+        </header>
+        <div class="recent-section">
         <%- include('_nav', { adminTab }) %>
 
         <section class="admin-stats">
-            <div class="admin-stat"><strong><%= userCount %></strong><span>Users</span></div>
-            <div class="admin-stat"><strong><%= itemStats.total %></strong><span>Reports</span></div>
+            <a class="admin-stat" href="/admin/users"><strong><%= userCount %></strong><span>Users ↗</span></a>
+            <a class="admin-stat" href="/admin/items"><strong><%= itemStats.total %></strong><span>Reports ↗</span></a>
             <div class="admin-stat"><strong><%= itemStats.lost + itemStats.found %></strong><span>Open reports</span></div>
-            <div class="admin-stat"><strong><%= itemStats.claimed %></strong><span>Claimed</span></div>
-            <div class="admin-stat"><strong><%= itemStats.returned %></strong><span>Returned</span></div>
+            <a class="admin-stat" href="/admin/items?status=claimed"><strong><%= itemStats.claimed %></strong><span>Claimed ↗</span></a>
+            <a class="admin-stat" href="/admin/items?status=returned"><strong><%= itemStats.returned %></strong><span>Returned ↗</span></a>
         </section>
 
         <section class="page-section">
@@ -47,6 +44,7 @@
             <% } %>
         </section>
 
+    </div>
     </main>
 
 <%- include('../footer') %>
