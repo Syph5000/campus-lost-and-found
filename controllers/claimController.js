@@ -97,7 +97,8 @@ function reviewHandler(decision) {
             const result = await claimModel.review(
                 req.params.id,
                 decision,
-                () => isAdmin(user)
+                () => isAdmin(user),
+                String((req.body || {}).note || '').trim().slice(0, 500) || null
             );
 
             if (result.outcome === 'not_found') return res.fail(404, 'Claim not found.');
