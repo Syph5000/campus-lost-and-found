@@ -155,16 +155,18 @@
                             </div>
 
                             <% if (claim.status === 'pending' && isOpen) { %>
-                                <div class="claim-actions">
-                                    <form method="POST" action="/claims/<%= claim.id %>/approve">
-                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                <form method="POST" action="/claims/<%= claim.id %>/approve">
+                                    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+                                    <div class="field">
+                                        <label for="note-<%= claim.id %>">Note to claimant (optional)</label>
+                                        <textarea id="note-<%= claim.id %>" name="note" rows="2" maxlength="500"></textarea>
+                                    </div>
+                                    <div class="claim-actions">
                                         <button type="submit" class="btn btn-primary">Approve</button>
-                                    </form>
-                                    <form method="POST" action="/claims/<%= claim.id %>/reject">
-                                        <input type="hidden" name="_csrf" value="<%= csrfToken %>">
-                                        <button type="submit" class="btn btn-secondary">Reject</button>
-                                    </form>
-                                </div>
+                                        <button type="submit" class="btn btn-secondary"
+                                            formaction="/claims/<%= claim.id %>/reject">Reject</button>
+                                    </div>
+                                </form>
                             <% } %>
                         </div>
                     <% }); %>

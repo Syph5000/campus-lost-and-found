@@ -60,6 +60,10 @@
                             <p class="claim-meta">Submitted <%= formatDate(claim.created_at) %></p>
                             <p class="claim-message"><%= claim.message %></p>
 
+                            <% if (claim.decision_note) { %>
+                                <p class="claim-meta">Admin note: <%= claim.decision_note %></p>
+                            <% } %>
+
                             <% if (claim.status === 'pending') { %>
                                 <p class="claim-contact">Waiting for an administrator to verify your claim.</p>
                             <% } %>

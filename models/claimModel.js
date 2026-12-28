@@ -19,6 +19,7 @@ async function create({ itemId, claimantId, message }) {
 async function listForItem(itemId) {
     const [rows] = await pool.execute(
         `SELECT claims.id, claims.message, claims.status, claims.created_at,
+                claims.decision_note,
                 users.full_name, users.student_id, users.email
          FROM claims
          JOIN users ON claims.claimant_id = users.id
@@ -42,7 +43,7 @@ async function latestByClaimant(itemId, claimantId) {
 async function listByClaimant(claimantId) {
     const [rows] = await pool.execute(
         `SELECT claims.id, claims.item_id, claims.message, claims.status,
-                claims.created_at,
+                claims.created_at, claims.decision_note,
                 items.title AS item_title,
                 owner.full_name AS owner_name,
                 owner.email AS owner_email
@@ -69,10 +70,11 @@ async function lockClaim(connection, claimId) {
     return rows[0];
 }
 
-async function applyDecision(connection, claim, decision) {
+async function applyDecision(connection, claim, decision, note) {
     if (decision === 'approve') {
         await connection.execute(
-            `UPDATE claims SET status = 'approved' WHERE id = ?`, [claim.id]
+            `UPDATE claims SET status = 'approved', decision_note = ? WHERE id = ?`,
+            [note, claim.id]
         );
         await connection.execute(
             `UPDATE claims SET status = 'rejected'
@@ -84,7 +86,8 @@ async function applyDecision(connection, claim, decision) {
         );
     } else {
         await connection.execute(
-            `UPDATE claims SET status = 'rejected' WHERE id = ?`, [claim.id]
+            `UPDATE claims SET status = 'rejected', decision_note = ? WHERE id = ?`,
+            [note, claim.id]
         );
     }
 }
@@ -92,7 +95,7 @@ async function applyDecision(connection, claim, decision) {
 // Approve or reject one claim inside a transaction.
 // canManage(ownerId) decides whether the current user may review it.
 // Returns { outcome: 'not_found' | 'forbidden' | 'closed' | 'ok', itemId }
-async function review(claimId, decision, canManage) {
+async function review(claimId, decision, canManage, note = null) {
     const connection = await pool.getConnection();
 
     try {
@@ -116,7 +119,7 @@ async function review(claimId, decision, canManage) {
             return { outcome: 'closed', itemId: claim.item_id };
         }
 
-        await applyDecision(connection, claim, decision);
+        await applyDecision(connection, claim, decision, note);
         await connection.commit();
         return { outcome: 'ok', itemId: claim.item_id };
     } catch (error) {

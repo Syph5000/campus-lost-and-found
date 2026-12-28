@@ -42,6 +42,7 @@ CREATE TABLE IF NOT EXISTS `claims` (
   `claimant_id` INT NOT NULL,
   `message`     TEXT DEFAULT NULL,
   `status`      ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+  `decision_note` VARCHAR(500) DEFAULT NULL,
   `created_at`  TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`id`),
   KEY `item_id` (`item_id`),
