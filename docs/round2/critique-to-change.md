@@ -12,12 +12,12 @@ Source: IN-01 to IN-08 are from our counterpart's inspection. CR-01 to CR-06 are
 |IN-06|Unused model exports|[#38](https://github.com/Syph5000/campus-lost-and-found/issues/38)|Unused model methods removed|[PR #31](https://github.com/Syph5000/campus-lost-and-found/pull/31); PR diff; full suite passes|
 |IN-07|Unclear browse type filter name|[#39](https://github.com/Syph5000/campus-lost-and-found/issues/39)|Renamed to itemType in the controller|[PR #31](https://github.com/Syph5000/campus-lost-and-found/pull/31); test “IN-07 status query still filters on report type”|
 |IN-08|Login and claim review mixed responsibilities|[#40](https://github.com/Syph5000/campus-lost-and-found/issues/40)|Separated into helpers, one transaction kept|[PR #31](https://github.com/Syph5000/campus-lost-and-found/pull/31); both tests named “IN-08 …”|
-|CR-01|Uploaded images disappear after restart or redeploy|#1|Not changed: photos are stored on the server disk, which Render Free erases; a fix needs external storage|README Known issues|
-|CR-02|Reporters cannot approve claims on their own reports|#2|Not changed: claim review is restricted to administrators, who can approve instead|DEF-002; README Known issues|
-|CR-03|Reporters cannot reject claims on their own reports|#3|Not changed: claim review is restricted to administrators, who can reject instead|DEF-001; README Known issues|
-|CR-04|Login lockout resets on server restart|#4|Not changed: the counter is kept in memory; persisting it needs database changes|README Known issues|
-|CR-05|Admin setup script contains SQL outside models|#5|Not changed: the script works; this affects maintainability only|DEF-003; README Known issues|
-|CR-06|Delay after inactivity on free hosting|#6|Not changed: Render Free sleeps when idle; avoiding it needs different hosting|README Known issues|
+|CR-01|Uploaded images disappear after restart or redeploy|#01|Not changed: photos are stored on the server disk, which Render Free erases; a fix needs external storage|README Known issues|
+|CR-02|Reporters cannot approve claims on their own reports|#02|Not changed: claim review is restricted to administrators, who can approve instead|DEF-002; README Known issues|
+|CR-03|Reporters cannot reject claims on their own reports|#03|Not changed: claim review is restricted to administrators, who can reject instead|DEF-001; README Known issues|
+|CR-04|Login lockout resets on server restart|#04|Not changed: the counter is kept in memory; persisting it needs database changes|README Known issues|
+|CR-05|Admin setup script contains SQL outside models|#05|Not changed: the script works; this affects maintainability only|DEF-003; README Known issues|
+|CR-06|Delay after inactivity on free hosting|#06|Not changed: Render Free sleeps when idle; avoiding it needs different hosting|README Known issues|
 
 
 
