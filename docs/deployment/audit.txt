@@ -29,3 +29,14 @@ node_modules/minimatch
 
 To address all issues (including breaking changes), run:
   npm audit fix --force
+
+Production-only install and start (local, 2026-12-28)
+> npm ci --omit=dev
+added 96 packages, and audited 97 packages in 2s
+found 0 vulnerabilities
+
+> npm start
+Server running on port 3000
+MySQL database connected successfully!
+
+Note: the first start stopped because the local SESSION_SECRET was empty. It passed after a local secret was set.
