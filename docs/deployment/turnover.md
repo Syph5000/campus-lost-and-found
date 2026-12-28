@@ -26,7 +26,7 @@ Use a private MySQL client option file with verified TLS. Run outside the reposi
 
     mysqldump --defaults-extra-file=private.cnf --single-transaction --no-tablespaces --set-gtid-purged=OFF --ignore-table=campus_lost_found.sessions --result-file=lab-backup.sql campus_lost_found
 
-Use a unique dated filename for each run. Verify a restore on a separate empty database before relying on the backup. Backup location and restore date remain unconfirmed. Session rows and uploaded photos are excluded.
+Latest backup: 2026-12-28, exported with MySQL Workbench (Data Export, self-contained file) from TiDB, covering users, items and claims. It is kept outside the repository by <Rich>. Restore tested on 2026-12-28 in a separate database on local MariaDB 10.4.32; row counts matched (users 5, items 2, claims 1). Session rows and uploaded photos are excluded. Latest backup: 2026-12-28, exported with MySQL Workbench (Data Export, self-contained file) from TiDB, covering users, items and claims. It is kept outside the repository by <Rich>. store tested on 2026-12-28 in a separate database on local MariaDB 10.4.32; row counts matched (users 5, items 2, claims 1). Session rows and uploaded photos are excluded. Use a unique dated filename for each backup and test a restore before relying on it.
 
 ## Known issues
 
